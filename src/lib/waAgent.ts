@@ -6,6 +6,7 @@ import { notifyTelegram, sendOwnerAlert } from './telegram';
 import { sendWhatsAppText } from './whatsapp';
 import { withOfferNote } from './offerNote';
 import { bizChatLink } from './phone';
+import { trackAi, type ApiUsage } from './aiUsage';
 
 // The WhatsApp agent's brain. Called by the Cloud API webhook (/api/whatsapp)
 // and by "Resume AI" in the bot.
@@ -42,6 +43,9 @@ export type WaContext = {
    *  quiet (lib/followUp.ts). */
   followUp?: { quietHours: number };
   now?: Date;
+  /** How the call is counted in the AI cost (lib/aiUsage.ts); by default
+   *  from what the call is for. */
+  usageTag?: string;
 };
 
 /** What the website form, the VIN check or the site chat stored. */
@@ -216,7 +220,7 @@ function parseDecision(text: string): WaDecision {
  * this with made-up conversations. Throws when no usable answer comes back,
  * so the caller can tell Alex the customer got nothing.
  */
-export async function decideWaReply(ctx: WaContext): Promise<WaDecision & { model: string; backupReason?: string }> {
+export async function decideWaReply(ctx: WaContext): Promise<WaDecision & { model: string; backupReason?: string; usage?: ApiUsage | null }> {
   const client = new Anthropic();
   const text = renderContext(ctx);
   const request = {
@@ -224,7 +228,10 @@ export async function decideWaReply(ctx: WaContext): Promise<WaDecision & { mode
     // this is room for the thinking plus a short message — the prompt keeps
     // replies brief, not the ceiling.
     max_tokens: 4000,
-    system: [{ type: 'text' as const, text: WHATSAPP_PROMPT, cache_control: { type: 'ephemeral' as const } }],
+    // Cached for an hour, not five minutes: calls come every 20–40 minutes
+    // on a normal day, so the five-minute copy had mostly expired and every
+    // call paid to write the instructions again.
+    system: [{ type: 'text' as const, text: WHATSAPP_PROMPT, cache_control: { type: 'ephemeral' as const, ttl: '1h' as const } }],
     output_config: { effort: 'low' as const, format: { type: 'json_schema' as const, schema: DECISION_SCHEMA } },
   };
   const userContent = (): Anthropic.ContentBlockParam[] => [
@@ -234,8 +241,9 @@ export async function decideWaReply(ctx: WaContext): Promise<WaDecision & { mode
 
   // Capped attempts: uncapped, a slow answer ran until the platform killed the
   // function at 60 seconds — no reply, no error, no warning to Alex.
-  let response: { content: { type: string; text?: string }[]; stop_reason: string | null; model: string };
+  let response: { content: { type: string; text?: string }[]; stop_reason: string | null; model: string; usage?: ApiUsage | null };
   let backupReason: string | undefined;
+  const kind = ctx.usageTag ?? (ctx.web ? 'drafts' : ctx.followUp ? 'follow-ups' : 'replies');
   try {
     response = await client.beta.messages.create(
       {
@@ -252,11 +260,13 @@ export async function decideWaReply(ctx: WaContext): Promise<WaDecision & { mode
   } catch (e) {
     backupReason = e instanceof Error ? e.message : String(e);
     console.warn('[waAgent] main model failed or too slow, using backup:', backupReason);
+    trackAi({ kind, slow: true });
     response = await client.messages.create(
       { ...request, model: BACKUP_MODEL, messages: [{ role: 'user', content: userContent() }] },
       { timeout: 18_000, maxRetries: 1 },
     );
   }
+  trackAi({ kind, model: response.model, usage: response.usage, assumeTtl: '1h' });
   if (response.stop_reason === 'refusal') throw new Error('the model declined to answer');
   if (response.stop_reason === 'max_tokens') throw new Error('the answer was cut off');
   const out = response.content
@@ -265,7 +275,7 @@ export async function decideWaReply(ctx: WaContext): Promise<WaDecision & { mode
     .join('')
     .trim();
   if (!out) throw new Error('empty AI reply');
-  return { ...parseDecision(out), model: response.model, backupReason };
+  return { ...parseDecision(out), model: response.model, backupReason, usage: response.usage };
 }
 
 /**

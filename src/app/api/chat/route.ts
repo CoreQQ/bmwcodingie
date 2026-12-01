@@ -6,6 +6,7 @@ import { getSupabaseAdmin } from '@/lib/supabase';
 import { notifyTelegram } from '@/lib/telegram';
 import { ensureClient, clientCode, phoneKey } from '@/lib/crm';
 import { withOfferNote } from '@/lib/offerNote';
+import { trackAi } from '@/lib/aiUsage';
 
 export const runtime = 'nodejs';
 
@@ -87,6 +88,7 @@ export async function POST(req: Request) {
       // If the model captured a lead, persist it and notify the owner.
       try {
         const final = await stream.finalMessage();
+        trackAi({ kind: 'site chat', model: final.model, usage: final.usage });
         const tool = final.content.find(
           (b): b is Anthropic.ToolUseBlock => b.type === 'tool_use' && b.name === 'save_lead',
         );

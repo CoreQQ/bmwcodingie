@@ -46,6 +46,7 @@ export async function POST(req: Request) {
         pastJobs: c.pastJobs,
         image: c.image,
         now,
+        usageTag: 'tests',
       };
       const t0 = Date.now();
       try {
