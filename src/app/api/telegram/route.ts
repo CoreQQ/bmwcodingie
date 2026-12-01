@@ -55,6 +55,7 @@ import { isRateLimited } from '@/lib/rateLimit';
 import { announceDeployOnce } from '@/lib/deployPing';
 import { bizChatLink, normalizePhone } from '@/lib/phone';
 import { followUpMode, sendAskedFollowUp, setFollowUpMode, skipFollowUp } from '@/lib/followUp';
+import { aiCostReport } from '@/lib/aiUsage';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bmwcoding.ie';
 
@@ -329,6 +330,7 @@ const TOOLS_KEYBOARD = {
     [{ text: '📣 Ad texts — ready to post', callback_data: 'tool:promo' }],
     [{ text: '🔧 Coding cheat-sheet', callback_data: 'tool:cheat' }],
     [{ text: '📊 Stats', callback_data: 'tool:stats' }],
+    [{ text: '🤖 AI cost', callback_data: 'tool:cost' }],
     [{ text: '📆 Calendar link', callback_data: 'tool:cal' }],
     [{ text: '⛔️ Blacklist', callback_data: 'tool:ban' }],
   ],
@@ -715,6 +717,11 @@ export async function POST(req: Request) {
     // Every coding price in one message (also 💶 in the keyboard and /tools).
     if (/^\/prices?(@\w+)?\b/i.test(text)) {
       await sendOwnerWithMarkup(priceListText(), PRICE_LIST_KEYBOARD);
+      return ok();
+    }
+    // What the AI has cost, by day and by job (also in /tools).
+    if (/^\/cost(@\w+)?\b/i.test(text)) {
+      await sendOwnerMessage(await aiCostReport(sb));
       return ok();
     }
     // Ready-to-post advertising texts, with today's prices (also in /tools).
@@ -1225,7 +1232,7 @@ export async function POST(req: Request) {
   }
 
   // /tools buttons and the review templates from /reply.
-  const tool = /^tool:(jp|prices|promo|cheat|stats|cal|ban)$/.exec(cq.data);
+  const tool = /^tool:(jp|prices|promo|cheat|stats|cost|cal|ban)$/.exec(cq.data);
   if (tool) {
     await answerCallback(cq.id);
     if (tool[1] === 'jp') {
@@ -1235,6 +1242,7 @@ export async function POST(req: Request) {
     else if (tool[1] === 'promo') await sendPromoKit(sb);
     else if (tool[1] === 'cheat') await sendCheatIndex(sb);
     else if (tool[1] === 'stats') await sendStats(sb);
+    else if (tool[1] === 'cost') await sendOwnerMessage(await aiCostReport(sb));
     else if (tool[1] === 'cal') await sendCalendarLink();
     else await sendBanlist(sb);
     return ok();

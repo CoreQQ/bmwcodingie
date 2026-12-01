@@ -272,7 +272,18 @@ bot's `/paid` (economics columns in `payments`: `cost`, `cost_note`,
   assistant on made-up conversations — no database, no WhatsApp, no Telegram.
   `GET /api/report/review?key=…&part=wa` returns recent real chats with
   numbers masked. The 30 scenarios used on 10 Nov are in the session
-  scratchpad; re-run them after any prompt change.
+  scratchpad; re-run them after any prompt change. Test calls cost real
+  money and are counted as "tests" in /cost.
+- **AI cost (1 Dec 2026, owner: "the bot burns credits"):** every model call
+  (WhatsApp replies, follow-ups, ✍️ drafts, site chat, tests) adds its
+  tokens and an estimated price to `app_config` `ai:YYYY-MM-DD`
+  (`lib/aiUsage.ts`, list prices in `PRICES` — update them when Anthropic
+  changes prices or the model changes). The evening summary shows "🤖 AI";
+  `/cost` (or 🧰 Tools → 🤖 AI cost) shows 7 days, the month, cost per job
+  and per WhatsApp answer, cache share, and how often the backup had to
+  answer. The instructions are cached with the 1-hour TTL (calls come every
+  20–40 min; the 5-minute copy had mostly expired). The Anthropic console's
+  Usage page is the bill of record.
 
 ## Slot logic
 

@@ -4,6 +4,7 @@ import { sendOwnerWithMarkup } from '@/lib/telegram';
 import { jobLine, jobsOn, unansweredChats, type AgendaLead } from '@/lib/agenda';
 import { goalLines, monthProgress } from '@/lib/goal';
 import { readHits } from '@/lib/hits';
+import { kindsLine, readAiDays, sumDays, usd } from '@/lib/aiUsage';
 
 export const runtime = 'nodejs';
 // Never prerender: without CRON_SECRET the handler reads nothing from the
@@ -130,6 +131,17 @@ export async function GET(req: Request) {
   const byYou = m.filter((x) => x.via === 'owner' && !x.content.startsWith('[Alex] (handled')).length;
   lines.push(`💬 <b>WhatsApp:</b> ${chats} chat${chats === 1 ? '' : 's'} · ${fromCustomers.length} messages in · ${byAi} answered by the assistant · ${byYou} by you`);
   if (waiting.length) lines.push(`⏳ <b>${waiting.length} still waiting for a reply</b>`);
+
+  // What the AI cost today (lib/aiUsage.ts) — owner, 1 Dec: "the bot burns credits".
+  const aiDays = await readAiDays(sb, 31).catch(() => []);
+  const aiToday = aiDays[aiDays.length - 1]?.ai;
+  if (aiToday && (aiToday.calls || aiToday.slow)) {
+    const aiMonth = sumDays(aiDays.filter((d) => d.day.slice(0, 7) === today.slice(0, 7)).map((d) => d.ai));
+    lines.push(
+      `🤖 <b>AI:</b> ${aiToday.calls} calls · ${usd(aiToday.usd)}${aiMonth.usd > aiToday.usd + 0.005 ? ` · ${usd(aiMonth.usd)} this month` : ''} — /cost\n` +
+        `   ${kindsLine(aiToday.kinds)}${aiToday.slow ? ` · ${aiToday.slow}× too slow, backup answered` : ''}`,
+    );
+  }
 
   const p = (pays.data ?? []) as { amount: number; client?: string | null }[];
   if (p.length) {
