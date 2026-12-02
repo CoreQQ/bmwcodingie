@@ -5,6 +5,7 @@ import { BLOG_POSTS } from '@/lib/blog';
 import { waHref, waMessageFor } from '@/lib/waMessage';
 import { FeatureCarousel, type FeatureSlide } from './FeatureCarousel';
 import { OfferPrice } from './OfferPrice';
+import { XMAS_ON } from '@/lib/season';
 
 // The homepage blocks from the owner's brief, in one file because they share
 // the same shape: an eyebrow, a heading and a grid. Every card ends in one of
@@ -39,7 +40,7 @@ const POPULAR = [
 
 /** "From €150" → a small "From" and a big "€150"; anything without an amount
  *  ("Quoted per car") stays one modest line. */
-function TilePrice({ text }: { text: string }) {
+function TilePrice({ text, until }: { text: string; until?: string }) {
   const at = text.indexOf('€');
   if (at < 0) return <p className="font-display text-xl leading-tight text-ink">{text}</p>;
   const lead = text.slice(0, at).trim();
@@ -47,18 +48,21 @@ function TilePrice({ text }: { text: string }) {
     <p className="flex flex-wrap items-baseline gap-x-2">
       {lead && <span className="text-sm text-muted">{lead}</span>}
       <span className="font-display text-[2.6rem] font-bold leading-none text-white">
-        <OfferPrice text={text.slice(at)} />
+        <OfferPrice text={text.slice(at)} until={until} />
       </span>
     </p>
   );
 }
 
 export async function PopularServices({ whatsapp }: { whatsapp: string }) {
-  const [t, tf, tj] = await Promise.all([
+  const [t, tf, tj, th] = await Promise.all([
     getTranslations('Popular'),
     getTranslations('Featured'),
     getTranslations('Japan'),
+    getTranslations('Hero'),
   ]);
+  // The offer's end date beside every struck price, in the page's language.
+  const until = XMAS_ON ? th('xmasBadgeDates') : undefined;
   // Eyebrows and ticks reuse the carousel's translated lines where they exist.
   const copy: Record<(typeof POPULAR)[number]['key'], { eyebrow: string; points: string[]; price: string }> = {
     carplay: { eyebrow: tf('carplayEyebrow'), points: [tf('carplayI1'), tf('carplayI2'), tf('carplayI3')], price: t('carplayPrice') },
@@ -112,7 +116,7 @@ export async function PopularServices({ whatsapp }: { whatsapp: string }) {
                     ))}
                   </ul>
                   <div className="mt-auto pt-6">
-                    <TilePrice text={c.price} />
+                    <TilePrice text={c.price} until={until} />
                   </div>
                   <div className="mt-5 grid grid-cols-2 gap-2">
                     <Link href={href} className="btn-ghost px-3 text-[13px]">
@@ -150,6 +154,7 @@ export async function PopularServices({ whatsapp }: { whatsapp: string }) {
 export async function FeaturedServices() {
   const tj = await getTranslations('Japan');
   const t = await getTranslations('Featured');
+  const until = XMAS_ON ? (await getTranslations('Hero'))('xmasBadgeDates') : undefined;
   const tp = await getTranslations('Popular');
   const list = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => t(`${prefix}${i + 1}`));
   const check = { label: tj('ctaCheck'), href: '#vin-check' };
@@ -203,7 +208,12 @@ export async function FeaturedServices() {
   return (
     <section id="japan" className="relative border-t border-white/5 py-16 md:py-24">
       <div className="mx-auto max-w-edge px-5 md:px-8">
-        <FeatureCarousel slides={slides} prevLabel={t('prev')} nextLabel={t('next')} />
+        <FeatureCarousel
+          slides={slides}
+          prevLabel={t('prev')}
+          nextLabel={t('next')}
+          until={until}
+        />
       </div>
     </section>
   );

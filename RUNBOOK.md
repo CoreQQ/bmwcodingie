@@ -353,6 +353,35 @@ Bookings made on 11 Nov carry an "11.11 offer" note in their message
 - Secrets only in env vars; the only baked-in public value is the Google
   review link.
 
+## Site form: price request vs booking (2 Dec 2026)
+
+`Contact.tsx` has two forms behind a switch on the same card (`#quote`):
+- **Book a slot** (default; every "Book" button → `/#contact`): car, job,
+  where, slot. *Where* is `mobile` (address required), `meet`, or **`remote`**
+  (ENET + screen-share — no address, no call-out). Remote is offered only for
+  jobs done over ENET: catalogue rows whose `deliveryFor()` is not `mobile`
+  (set **Delivery** per service in /admin/services, else it is guessed from
+  the wording — "hardware", "retrofit", "ID6"… → in-person only).
+- **Get a price** (`/#quote`, Hero "Request a quote", "Request a quote →" on
+  every service page, /models "Get a quote"): model/year, service, WhatsApp
+  number only. Posts to `/api/booking` with `consultation: true, kind: 'quote'`
+  → stored like any slot-less enquiry (shows in `/quotes`), Telegram heading
+  "💶 Price request". VIN is never required — asked later on WhatsApp if the
+  build matters.
+- Service pages prefill the job via sessionStorage (`lib/quoteHandoff.ts`,
+  `QuoteLink`); `quoteService` in the page data names the catalogue service.
+  The calculator passes it in the hash (`#contact?service=…`).
+- Analytics unchanged: `booking_submit` + Meta Lead + Ads conversion for both
+  forms, with `form: quote|book|consult`; new `quote_open` on QuoteLink clicks.
+- Remote flows through `visit_type` (no migration): Telegram card 💻 (⚠️ if
+  the job sounds like hardware), confirm reply, agenda, reminders, `/b/<token>`.
+
+Prices on service pages: base prices via `OfferPrice` (struck + offer price +
+"−10% · until 6 Jan" during an offer); **extras** (antenna, ID6, call-out) on
+a separate line at regular price — built from `pricing.ts` in
+`lib/priceText.ts`. FAQ q9 shows the offer prices under the answer while
+Christmas runs (`Faq.xmasNote`, computed from pricing.ts).
+
 ## SEO surface (don't regress)
 
 60+ indexable pages: 12 service landings (incl. CarPlay Ireland, fullscreen

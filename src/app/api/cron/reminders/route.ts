@@ -32,6 +32,7 @@ function whereLine(visitType?: string | null, visitAddress?: string | null): str
     return visitAddress ? `Alex will come to you at ${visitAddress}.` : 'Alex will come to you — reply with the address if you have not sent it yet.';
   }
   if (visitType === 'meet') return 'Alex will message you the meeting spot today.';
+  if (visitType === 'remote') return 'It is a remote session: have a Windows laptop and the ENET cable at the car — Alex will send the connection steps here.';
   return 'Alex will confirm where to meet (or how to connect for remote coding) here on WhatsApp.';
 }
 

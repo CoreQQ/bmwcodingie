@@ -14,6 +14,9 @@ export type Delivery = 'remote' | 'mobile' | 'both';
 const HARDWARE =
   /retrofit|install|fitted|fitting|camera|ambient|antenna|cluster|6wb|6wa|heated|sensor|parts|hardware|wiring|harness|id4|id6|idrive 4|idrive 6|flash/i;
 
+/** True when a job's wording sounds like fitting parts — never offered remotely. */
+export const looksLikeHardware = (text: string): boolean => HARDWARE.test(text);
+
 export function deliveryFor(s: Pick<Service, 'title' | 'description'> & { delivery?: string | null }): Delivery {
   const set = (s.delivery ?? '').toLowerCase();
   if (set === 'remote' || set === 'mobile' || set === 'both') return set;

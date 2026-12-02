@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { ArrowRight, Check, MapPin, MessageCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { getGallery, getSettings, waLink } from '@/lib/data';
+import { getCatalog, getGallery, getSettings, waLink } from '@/lib/data';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { HONEST_COMPATIBILITY_NOTE } from '@/lib/servicePages';
@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { BLOG_POSTS } from '@/lib/blog';
 import { OfferPrice } from './OfferPrice';
 import { Snowfall, XmasGlow } from './Snowfall';
+import { QuoteLink } from './QuoteLink';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bmwcoding.ie';
 const DEFAULT_AREA = ['Dublin', 'Kildare', 'Wicklow', 'Meath', 'Ireland'];
@@ -42,6 +43,13 @@ export async function ServiceLanding({
     : [];
 
   const wa = waLink(settings.whatsapp, p.waMessage);
+  // The job this page is about, filled into the form on the home page: the
+  // catalogue's own name for it when there is one, so the booking form can
+  // tell whether it may be done remotely.
+  const titles = p.quoteService ? (await getCatalog()).flatMap((c) => c.services.map((s) => s.title)) : [];
+  const quoteService = p.quoteService
+    ? titles.find((t) => t.toLowerCase().includes(p.quoteService!.toLowerCase())) ?? p.serviceName.replace(/^BMW\s+/i, '')
+    : undefined;
   // Guides that point at this page (each post lists the services it relates
   // to) — so every service page links back to the articles that explain it.
   const guides = BLOG_POSTS.filter((post) => post.related.some((r) => r.slug === p.slug)).slice(0, 4);
@@ -95,16 +103,48 @@ export async function ServiceLanding({
   // A function, not a shared element: rendering one JSX object in two places
   // trips React's server-payload de-duplication in Next 14 — dev crashed with
   // "reading 'is'" and production logged 8×#418 + #423 on every landing page.
-  const ctaRow = () => (
-    <div className="mt-8 flex flex-wrap items-center gap-4">
-      <Link href="/#contact" className="btn-primary">
-        Book BMW Coding
-      </Link>
-      <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost inline-flex items-center gap-2">
-        <MessageCircle size={16} /> WhatsApp Your BMW Details
-      </a>
-    </div>
+  // Booking and a price are separate paths: "Book" opens the booking form,
+  // "Request a quote" the three-field price form — both with this page's job
+  // filled in. Dealers get one WhatsApp button for a batch instead.
+  const quoteLine = () => (
+    <p className="mt-4 text-sm text-muted">
+      Just want a price first?{' '}
+      <QuoteLink mode="quote" service={quoteService} className="font-semibold text-[color:var(--page-accent)] underline-offset-4 hover:underline">
+        Request a quote →
+      </QuoteLink>
+    </p>
   );
+  const ctaRow = () =>
+    p.bulkCta ? (
+      <div className="mt-8">
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={waLink(settings.whatsapp, p.bulkCta.waMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary inline-flex items-center gap-2"
+          >
+            <MessageCircle size={16} /> {p.bulkCta.label}
+          </a>
+          <QuoteLink mode="book" service={quoteService} className="btn-ghost">
+            Book BMW Coding
+          </QuoteLink>
+        </div>
+        <p className="mt-3 text-sm text-muted">{p.bulkCta.note}</p>
+      </div>
+    ) : (
+      <div className="mt-8">
+        <div className="flex flex-wrap items-center gap-4">
+          <QuoteLink mode="book" service={quoteService} className="btn-primary">
+            Book BMW Coding
+          </QuoteLink>
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost inline-flex items-center gap-2">
+            <MessageCircle size={16} /> WhatsApp Your BMW Details
+          </a>
+        </div>
+        {quoteLine()}
+      </div>
+    );
 
   return (
     <div
@@ -139,14 +179,36 @@ export async function ServiceLanding({
               <span className="label text-[color:var(--page-accent-soft)]">{p.eyebrow}</span>
             </div>
             <h1 className="max-w-4xl font-display text-[clamp(2.1rem,6vw,4.2rem)] leading-[0.95]">{p.h1}</h1>
+            {/* What the customer gets, straight under the heading (Japan page brief, 2 Dec 2026). */}
+            {p.heroPoints && (
+              <ul className="mt-6 grid max-w-2xl gap-2 sm:grid-cols-2">
+                {p.heroPoints.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5 text-[15px] text-ink">
+                    <Check size={17} className="mt-0.5 shrink-0 text-[color:var(--page-accent)]" aria-hidden="true" /> {pt}
+                  </li>
+                ))}
+              </ul>
+            )}
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{p.heroSub}</p>
             {p.price && (
-              // inline-block, not flex: flex items drop the spaces between the
-              // struck price and the words after it ("€135on NBT Evo").
-              <p className="mt-5 inline-block rounded-[20px] border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-semibold leading-relaxed text-ink">
-                <OfferPrice text={p.price.text} />
-              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                {/* inline-block, not flex: flex items drop the spaces between the
+                    struck price and the words after it ("€135on NBT Evo"). */}
+                <p className="inline-block rounded-[20px] border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-semibold leading-relaxed text-ink">
+                  <OfferPrice text={p.price.text} />
+                </p>
+                {p.priceLink && (
+                  <Link
+                    href={`/${p.priceLink.slug}`}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-[color:var(--page-accent)] underline-offset-4 hover:underline"
+                  >
+                    {p.priceLink.label} <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             )}
+            {/* Extra charges on their own line, at their regular price. */}
+            {p.extras && <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-faint">{p.extras}</p>}
             {ctaRow()}
             <p className="mt-6 flex items-center gap-2 text-sm text-faint">
               <MapPin size={15} className="text-[color:var(--page-accent)]" /> In person across Dublin, Kildare, Wicklow &amp; Meath · remote across Ireland
@@ -325,7 +387,7 @@ export async function ServiceLanding({
                   <p className="mt-1 text-sm text-muted">Send your model, year and what you want — we’ll confirm what’s possible and the price up front.</p>
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-3">
-                  <Link href="/#contact" className="btn-primary">Book BMW Coding</Link>
+                  <QuoteLink mode="quote" service={quoteService} className="btn-primary">Request a quote</QuoteLink>
                   <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost inline-flex items-center gap-2">
                     <MessageCircle size={16} /> WhatsApp
                   </a>

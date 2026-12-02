@@ -4,6 +4,11 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Reveal } from './Reveal';
+import { PRICE_ITEMS } from '@/lib/pricing';
+import { OFFER, XMAS_ON, offerPrice } from '@/lib/season';
+
+/** The regular price of an item on a head unit, from pricing.ts. */
+const base = (id: string, unit: 'nbt-evo' | 'mgu') => PRICE_ITEMS.find((i) => i.id === id)?.price[unit] ?? 0;
 
 export function Faq() {
   const t = useTranslations('Faq');
@@ -12,6 +17,19 @@ export function Faq() {
   const FAQS = [8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 11].map((i) => ({
     q: t(`q${i}` as Parameters<typeof t>[0]),
     a: t(`a${i}` as Parameters<typeof t>[0]),
+    // The price answer keeps the regular prices; during the Christmas offer
+    // the offer prices and the end date sit under it, worked out from
+    // pricing.ts so they can never disagree with the rest of the site.
+    note:
+      i === 9 && XMAS_ON
+        ? t('xmasNote', {
+            pct: OFFER.pct,
+            cpNbt: offerPrice(base('carplay', 'nbt-evo')),
+            cpMgu: offerPrice(base('carplay', 'mgu')),
+            jpNbt: offerPrice(base('japan', 'nbt-evo')),
+            jpMgu: offerPrice(base('japan', 'mgu')),
+          })
+        : '',
   }));
   const [open, setOpen] = useState<number | null>(0);
 
@@ -69,7 +87,12 @@ export function Faq() {
                       style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                     >
                       <div className="overflow-hidden">
-                        <p className="max-w-2xl pb-6 leading-relaxed text-muted">{f.a}</p>
+                        <p className={`max-w-2xl leading-relaxed text-muted ${f.note ? 'pb-3' : 'pb-6'}`}>{f.a}</p>
+                        {f.note && (
+                          <p className="max-w-2xl pb-6 text-sm font-semibold leading-relaxed" style={{ color: OFFER.accent }}>
+                            {f.note}
+                          </p>
+                        )}
                       </div>
                     </div>
                   </li>

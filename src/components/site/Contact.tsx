@@ -12,16 +12,31 @@ import { trackGaEvent, trackGoogleConversion } from './GoogleAdsTag';
 import { Link } from '@/i18n/navigation';
 import { SlotPicker } from './SlotPicker';
 import { cleanVin } from '@/lib/vin';
+import { looksLikeHardware } from '@/lib/delivery';
+import { QUOTE_HANDOFF_KEY, type QuoteHandoff } from '@/lib/quoteHandoff';
+
+const OTHER = 'Other / not sure';
+
+/** What the visitor is sending: a price request (car, job, number — no date,
+ *  place or VIN), a booking (slot and place), or just a question. */
+type Kind = 'quote' | 'book' | 'consult';
 
 export function Contact({
   settings,
   serviceOptions,
+  remoteServices = [],
 }: {
   settings: SiteSettings;
   serviceOptions: string[];
+  /** Services that can be done remotely over ENET (lib/delivery.ts). */
+  remoteServices?: string[];
 }) {
   const t = useTranslations('Contact');
+  // Booking stays the default (the section is "Book a slot" and every "Book"
+  // button lands here); "Request a quote" (#quote) opens the short form.
+  const [mode, setMode] = useState<'quote' | 'book'>('book');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [sentKind, setSentKind] = useState<Kind>('book');
   const [errorMsg, setErrorMsg] = useState('');
   const [trackToken, setTrackToken] = useState<string | null>(null);
   const [form, setForm] = useState({
@@ -42,60 +57,78 @@ export function Contact({
   const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  // The /models page hands off its selection via sessionStorage since it's a
-  // separate page navigation, not a same-page event.
+  // Remote coding only for jobs that can be done over ENET: a catalogue
+  // service marked remote/both, "Other / not sure" (Alex confirms), or a job
+  // named on another page that does not sound like fitting parts.
+  const remoteOk = (service: string) =>
+    !service ||
+    service === OTHER ||
+    remoteServices.includes(service) ||
+    (!serviceOptions.includes(service) && !looksLikeHardware(service));
+  const remoteAllowed = remoteOk(form.service);
+
+  // Other pages hand over what the visitor picked (a service page, /models)
+  // through sessionStorage, since that is a separate navigation. "#quote"
+  // opens the short price form; the calculator puts the job in the hash
+  // ("#contact?service=…").
   useEffect(() => {
-    const raw = sessionStorage.getItem('bmw_quote_handoff');
-    if (!raw) return;
-    sessionStorage.removeItem('bmw_quote_handoff');
-    try {
-      const detail = JSON.parse(raw) as { bmw_model?: string; service?: string; message?: string };
-      setForm((f) => ({
-        ...f,
-        bmw_model: detail.bmw_model ?? f.bmw_model,
-        service: detail.service ?? f.service,
-        message: detail.message ?? f.message,
-      }));
-    } catch {
-      // ignore malformed handoff data
-    }
+    const apply = () => {
+      let detail: QuoteHandoff = {};
+      try {
+        const raw = sessionStorage.getItem(QUOTE_HANDOFF_KEY);
+        if (raw) {
+          sessionStorage.removeItem(QUOTE_HANDOFF_KEY);
+          detail = JSON.parse(raw) as QuoteHandoff;
+        }
+      } catch {
+        // storage blocked or malformed handoff data — carry on without it
+      }
+      const [anchor, query] = window.location.hash.split('?');
+      const fromHash = query ? new URLSearchParams(query).get('service') ?? undefined : undefined;
+      // "#quote" → the price form, "#contact" (every "Book" button) → booking.
+      if (detail.mode) setMode(detail.mode);
+      else if (anchor === '#quote') setMode('quote');
+      else if (anchor === '#contact') setMode('book');
+      const service = (detail.service ?? fromHash)?.slice(0, 160);
+      if (detail.bmw_model || service || detail.message) {
+        setForm((f) => ({
+          ...f,
+          bmw_model: detail.bmw_model ?? f.bmw_model,
+          service: service ?? f.service,
+          message: detail.message ?? f.message,
+          // A remote choice made for another job does not carry over.
+          visit_type: f.visit_type === 'remote' && service && !remoteOk(service) ? '' : f.visit_type,
+        }));
+      }
+      // "#contact?service=…" matches no element, so the browser does not scroll.
+      if (query) document.getElementById(anchor.slice(1))?.scrollIntoView();
+    };
+    apply();
+    window.addEventListener('hashchange', apply);
+    return () => window.removeEventListener('hashchange', apply);
+    // Runs once: remoteOk only reads props that do not change after the first render.
   }, []);
 
-  async function submit(e: React.FormEvent, consult = false) {
+  const fail = (msg: string) => {
+    setStatus('error');
+    setErrorMsg(msg);
+  };
+
+  async function submit(e: React.FormEvent, kind: Kind) {
     e.preventDefault();
-    // Only what is needed to book: the car, the job, where, when, and a number.
-    // Everything else is cheaper to ask once we are talking.
-    if (!form.contact.trim()) {
-      setStatus('error');
-      setErrorMsg(t('validationError'));
-      return;
-    }
-    if (!isValidPhone(form.contact)) {
-      setStatus('error');
-      setErrorMsg(t('phoneError'));
-      return;
-    }
-    if (!consult && (!form.bmw_model.trim() || !form.service)) {
-      setStatus('error');
-      setErrorMsg(t('carServiceMissing'));
-      return;
-    }
-    if (!consult && form.visit_type === 'mobile' && !form.visit_address.trim()) {
-      setStatus('error');
-      setErrorMsg(t('addressMissing'));
-      return;
-    }
-    // Bookings need a slot AND a place. Leaving the place out is what made a
-    // confirmed booking read as "what arrival?" to the customer.
-    if (!consult && !form.visit_type) {
-      setStatus('error');
-      setErrorMsg(t('visitMissing'));
-      return;
-    }
-    if (!consult && (!form.slot_date || !form.slot_time)) {
-      setStatus('error');
-      setErrorMsg(t('slotMissing'));
-      return;
+    // Only what each path needs. A price: the car, the job and a number. A
+    // booking adds where and when. Everything else is cheaper to ask once we
+    // are talking — the VIN included, when compatibility depends on it.
+    if (!form.contact.trim()) return fail(t('validationError'));
+    if (!isValidPhone(form.contact)) return fail(t('phoneError'));
+    if (kind !== 'consult' && (!form.bmw_model.trim() || !form.service)) return fail(t('carServiceMissing'));
+    if (kind === 'book') {
+      // Bookings need a slot AND a place. Leaving the place out is what made a
+      // confirmed booking read as "what arrival?" to the customer.
+      if (!form.visit_type) return fail(t('visitMissing'));
+      if (form.visit_type === 'mobile' && !form.visit_address.trim()) return fail(t('addressMissing'));
+      if (form.visit_type === 'remote' && !remoteAllowed) return fail(t('remoteNotForService'));
+      if (!form.slot_date || !form.slot_time) return fail(t('slotMissing'));
     }
     setStatus('sending');
     try {
@@ -108,7 +141,13 @@ export function Contact({
           message: [cleanVin(form.vin) ? `VIN: ${cleanVin(form.vin)}` : '', form.message.trim()]
             .filter(Boolean)
             .join('\n'),
-          ...(consult ? { slot_date: '', slot_time: '', consultation: true } : {}),
+          // The address is only for "come to my car".
+          visit_address: form.visit_type === 'mobile' ? form.visit_address : '',
+          ...(kind === 'consult' ? { slot_date: '', slot_time: '', consultation: true } : {}),
+          // A price request: no slot and no place — it lands in /quotes.
+          ...(kind === 'quote'
+            ? { slot_date: '', slot_time: '', visit_type: '', visit_address: '', consultation: true, kind: 'quote' }
+            : {}),
           source: getAttribution(),
           landing: getLanding(),
           language: typeof navigator !== 'undefined' ? navigator.language : undefined,
@@ -118,16 +157,52 @@ export function Contact({
       if (!res.ok) throw new Error('failed');
       const data = await res.json().catch(() => ({}));
       setTrackToken(typeof data.token === 'string' ? data.token : null);
+      setSentKind(kind);
       setStatus('sent');
+      // The same three events as before, so the ad platforms keep counting
+      // every enquiry; `form` tells a price request from a booking in GA4.
       trackMetaEvent('Lead', { content_name: form.service || 'General enquiry' });
       trackGoogleConversion();
-      trackGaEvent('booking_submit', { service: form.service || 'General enquiry', visit_type: form.visit_type || undefined });
+      trackGaEvent('booking_submit', {
+        service: form.service || 'General enquiry',
+        visit_type: kind === 'book' ? form.visit_type || undefined : undefined,
+        form: kind,
+      });
       setForm({ name: '', contact: '', bmw_model: '', service: '', how_heard: '', contact_pref: '', message: '', visit_type: '', visit_address: '', vin: '', slot_date: '', slot_time: '' });
     } catch {
-      setStatus('error');
-      setErrorMsg(t('submitError'));
+      fail(t('submitError'));
     }
   }
+
+  const onService = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const service = e.target.value;
+    setForm((f) => ({ ...f, service, visit_type: f.visit_type === 'remote' && !remoteOk(service) ? '' : f.visit_type }));
+  };
+
+  // A function, not a shared element, so each form gets its own copy.
+  const serviceSelect = () => (
+    <select value={form.service} onChange={onService} className={inputCls} aria-required="true">
+      <option value="">{t('serviceSelectPlaceholder')}</option>
+      {form.service && !serviceOptions.includes(form.service) && form.service !== OTHER && (
+        <option value={form.service} className="bg-graphite-800">
+          {form.service}
+        </option>
+      )}
+      {serviceOptions.map((s) => (
+        <option key={s} value={s} className="bg-graphite-800">
+          {s}
+        </option>
+      ))}
+      <option value={OTHER} className="bg-graphite-800">
+        {t('serviceOther')}
+      </option>
+    </select>
+  );
+
+  const switchMode = (m: 'quote' | 'book') => {
+    setMode(m);
+    if (status === 'error') setStatus('idle');
+  };
 
   const tg = settings.telegram.replace(/^@/, '');
   const ig = settings.instagram.replace(/^@/, '');
@@ -193,9 +268,79 @@ export function Contact({
 
           {/* Right: form */}
           <div className="col-span-12 lg:col-span-7">
-            <div className="border border-white/10 bg-graphite-800/50">
+            <div id="quote" className="border border-white/10 bg-graphite-800/50">
               <div className="m-stripe h-1 w-full" />
-              <form onSubmit={submit} className="space-y-5 p-6 md:p-8">
+              {/* Two jobs, two forms: a price needs three fields, a booking needs a slot and a place. */}
+              <div role="group" aria-label={t('modeLabel')} className="grid grid-cols-2 border-b border-white/10">
+                {(
+                  [
+                    ['book', t('modeBook')],
+                    ['quote', t('modeQuote')],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={mode === id}
+                    onClick={() => switchMode(id)}
+                    className={`min-h-[48px] border-b-2 px-3 font-mono text-[12px] uppercase tracking-wider transition-colors ${
+                      mode === id ? 'border-bmw bg-bmw/10 text-ink' : 'border-transparent text-muted hover:text-ink'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {mode === 'quote' ? (
+                <form onSubmit={(e) => void submit(e, 'quote')} className="space-y-5 p-6 md:p-8">
+                  <p className="text-sm leading-relaxed text-muted">{t('quoteIntro')}</p>
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field label={t('modelLabel')}>
+                      <input
+                        value={form.bmw_model}
+                        onChange={update('bmw_model')}
+                        placeholder={t('modelPlaceholder')}
+                        aria-required="true"
+                        className={inputCls}
+                      />
+                    </Field>
+                    <Field label={t('serviceLabel')}>{serviceSelect()}</Field>
+                  </div>
+                  <Field label={t('quoteWhatsappLabel')}>
+                    <input
+                      value={form.contact}
+                      onChange={update('contact')}
+                      placeholder={t('contactPlaceholder')}
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      required
+                      aria-required="true"
+                      className={inputCls}
+                    />
+                  </Field>
+                  {/* Only when another page handed over a note (the /models picker). */}
+                  {form.message && (
+                    <Field label={t('quoteNoteLabel')}>
+                      <textarea value={form.message} onChange={update('message')} rows={2} className={`${inputCls} resize-none`} />
+                    </Field>
+                  )}
+                  <p className="text-[12px] leading-relaxed text-faint">{t('quoteVinNote')}</p>
+                  {status === 'sent' ? (
+                    <div role="alert" className="border border-bmw/40 bg-bmw/10 p-4 text-sm text-ink">
+                      {sentKind === 'quote' ? t('quoteSent') : t('sentMessage')}
+                    </div>
+                  ) : (
+                    <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-60">
+                      {status === 'sending' ? t('sendingButton') : t('quoteButton')}
+                    </button>
+                  )}
+                  {status === 'error' && (
+                    <p role="alert" className="text-sm text-m-red">{errorMsg}</p>
+                  )}
+                </form>
+              ) : (
+              <form onSubmit={(e) => void submit(e, 'book')} className="space-y-5 p-6 md:p-8">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label={t('nameOptionalLabel')}>
                     <input
@@ -226,26 +371,7 @@ export function Contact({
                       className={inputCls}
                     />
                   </Field>
-                  <Field label={t('serviceLabel')}>
-                    <select value={form.service} onChange={update('service')} className={inputCls}>
-                      <option value="">{t('serviceSelectPlaceholder')}</option>
-                      {form.service &&
-                        !serviceOptions.includes(form.service) &&
-                        form.service !== 'Other / not sure' && (
-                          <option value={form.service} className="bg-graphite-800">
-                            {form.service}
-                          </option>
-                        )}
-                      {serviceOptions.map((s) => (
-                        <option key={s} value={s} className="bg-graphite-800">
-                          {s}
-                        </option>
-                      ))}
-                      <option value="Other / not sure" className="bg-graphite-800">
-                        {t('serviceOther')}
-                      </option>
-                    </select>
-                  </Field>
+                  <Field label={t('serviceLabel')}>{serviceSelect()}</Field>
                 </div>
 
                 <Field label={t('messageLabel')}>
@@ -277,24 +403,29 @@ export function Contact({
                     <span className="label">{t('visitLabel')}</span>
                     <span className="text-[11px] text-bmw">· {t('slotRequiredMark')}</span>
                   </div>
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <div className="mt-3 grid gap-2 sm:grid-cols-3">
                     {(
                       [
-                        ['mobile', t('visitMobile'), t('visitMobileHint')],
-                        ['meet', t('visitMeet'), t('visitMeetHint')],
+                        ['mobile', t('visitMobile'), t('visitMobileHint'), true],
+                        ['meet', t('visitMeet'), t('visitMeetHint'), true],
+                        // Remote: no address and no call-out, only for jobs done over ENET.
+                        ['remote', t('visitRemote'), remoteAllowed ? t('visitRemoteHint') : t('visitRemoteUnavailable'), remoteAllowed],
                       ] as const
-                    ).map(([id, label, hint]) => {
+                    ).map(([id, label, hint, enabled]) => {
                       const active = form.visit_type === id;
                       return (
                         <button
                           key={id}
                           type="button"
                           aria-pressed={active}
+                          disabled={!enabled}
                           onClick={() => setForm((f) => ({ ...f, visit_type: id }))}
                           className={`border p-3 text-left transition-colors ${
-                            active
-                              ? 'border-bmw bg-bmw/10'
-                              : 'border-white/10 bg-graphite-800/40 hover:border-white/25'
+                            !enabled
+                              ? 'cursor-not-allowed border-white/5 bg-graphite-800/20 opacity-60'
+                              : active
+                                ? 'border-bmw bg-bmw/10'
+                                : 'border-white/10 bg-graphite-800/40 hover:border-white/25'
                           }`}
                         >
                           <span className="block text-sm text-ink">{label}</span>
@@ -324,7 +455,7 @@ export function Contact({
 
                 {status === 'sent' ? (
                   <div role="alert" className="border border-bmw/40 bg-bmw/10 p-4 text-sm text-ink">
-                    {t('sentMessage')}
+                    {sentKind === 'quote' ? t('quoteSent') : t('sentMessage')}
                     {/* The referral deal belongs here, to someone who just chose us —
                         as a banner before that it was scrolled past in six seconds. */}
                     <span className="mt-3 block text-[13px] text-muted">{t('referralAfter')}</span>
@@ -349,7 +480,7 @@ export function Contact({
                     <button
                       type="button"
                       disabled={status === 'sending'}
-                      onClick={(e) => void submit(e, true)}
+                      onClick={(e) => void submit(e, 'consult')}
                       className="btn-ghost mt-3 w-full"
                     >
                       {t('consultButton')}
@@ -377,6 +508,7 @@ export function Contact({
                   </a>
                 </div>
               </form>
+              )}
             </div>
           </div>
         </div>

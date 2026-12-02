@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { ANDROID_AUTO_WITH_CARPLAY, PRICE_ITEMS } from '@/lib/pricing';
 import { waHref } from '@/lib/waMessage';
 import { OfferPrice } from './OfferPrice';
+import { XMAS_ON } from '@/lib/season';
 
 // The new product on the home page (owner, 30 Oct 2026): native Android Auto
 // on NBT Evo with ID6. One claim people have been told is impossible, the
@@ -62,6 +63,7 @@ function ScreenMock({ caption }: { caption: string }) {
 
 export async function AndroidAutoSpotlight({ whatsapp }: { whatsapp: string }) {
   const t = await getTranslations('AndroidAutoNew');
+  const until = XMAS_ON ? (await getTranslations('Hero'))('xmasBadgeDates') : undefined;
   const price = PRICE_ITEMS.find((i) => i.id === 'android-auto')?.price['nbt-evo'] ?? 150;
   const features = [t('f1'), t('f2'), t('f3'), t('f4')];
 
@@ -104,7 +106,7 @@ export async function AndroidAutoSpotlight({ whatsapp }: { whatsapp: string }) {
               {/* Owner, 10 Nov 2026: €150 with "(without CarPlay and antenna)" in small print. */}
               <div className="mt-7 flex flex-wrap items-end gap-x-3 gap-y-1.5">
                 <p className="font-display text-6xl font-bold leading-none text-white">
-                  <OfferPrice text={`€${price}`} />
+                  <OfferPrice text={`€${price}`} until={until} />
                 </p>
                 <p className="pb-1.5 text-[11px] leading-snug text-muted">({t('priceOnly')})</p>
               </div>

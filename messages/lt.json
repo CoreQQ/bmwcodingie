@@ -153,7 +153,8 @@
     "q10": "Ar šalia manęs yra BMW kodavimo specialistas?",
     "a10": "Jei esate Dubline, Kildare, Wicklow ar Meath – taip: dirbame mobiliai ir atvykstame į namus ar darbovietę. Kitur Airijoje daugumą kodavimo atliekame nuotoliniu būdu: prijungiate nešiojamąjį kompiuterį prie automobilio ENET kabeliu, o visa kita padarome mes.",
     "q11": "Ar galiu užkoduoti BMW pats, naudodamas programėlę?",
-    "a11": "Tokios programėlės kaip BimmerCode susitvarko su paprastais komforto nustatymais, ir daug savininkų jomis naudojasi. Tačiau jos neatlieka darbų, kuriems reikia aktyvavimo kodų ar naujos programinės įrangos: Apple CarPlay, navigacijos žemėlapių, japoniško automobilio konversijos, iDrive atnaujinimo. Dėl to dažniausiai ir kreipiamasi į specialistą."
+    "a11": "Tokios programėlės kaip BimmerCode susitvarko su paprastais komforto nustatymais, ir daug savininkų jomis naudojasi. Tačiau jos neatlieka darbų, kuriems reikia aktyvavimo kodų ar naujos programinės įrangos: Apple CarPlay, navigacijos žemėlapių, japoniško automobilio konversijos, iDrive atnaujinimo. Dėl to dažniausiai ir kreipiamasi į specialistą.",
+    "xmasNote": "Kalėdinis pasiūlymas iki sausio 6 d.: −{pct}% darbams — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. Atvykimo mokesčiui nuolaida netaikoma."
   },
   "Contact": {
     "eyebrow": "07 / Rezervacija",
@@ -212,7 +213,20 @@
     "vinOptionalLabel": "VIN — visi 17 simbolių (nebūtina)",
     "carServiceMissing": "Nurodykite BMW modelį / metus ir reikiamą paslaugą.",
     "addressMissing": "Nurodykite adresą ar rajoną, kad žinotume, kur atvykti.",
-    "phoneError": "Įveskite teisingą telefono numerį, pvz. 087 123 4567 arba +353 87 123 4567."
+    "phoneError": "Įveskite teisingą telefono numerį, pvz. 087 123 4567 arba +353 87 123 4567.",
+    "modeLabel": "Ko jums reikia?",
+    "modeBook": "Užsiregistruoti",
+    "modeQuote": "Sužinoti kainą",
+    "quoteIntro": "Trys laukai — ir atsiųsime kainą jūsų automobiliui. Data, adresas ir VIN nereikalingi.",
+    "quoteWhatsappLabel": "WhatsApp numeris",
+    "quoteNoteLabel": "Pastaba (neprivaloma)",
+    "quoteVinNote": "Jei kaina priklauso nuo tikslios komplektacijos, WhatsApp paprašysime pilno 17 simbolių VIN.",
+    "quoteButton": "Gauti kainą",
+    "quoteSent": "Ačiū! Netrukus parašysime WhatsApp su kaina jūsų automobiliui.",
+    "visitRemote": "Nuotolinis kodavimas",
+    "visitRemoteHint": "Visoje Airijoje. Prie automobilio prijungiate nešiojamąjį kompiuterį su Windows ir ENET kabelį, koduojame per ekrano bendrinimą. Be atvykimo mokesčio.",
+    "visitRemoteUnavailable": "Netinka šiai paslaugai — reikia automobilio vietoje.",
+    "remoteNotForService": "Šiai paslaugai reikia automobilio vietoje — pasirinkite vieną iš kitų dviejų variantų."
   },
   "Footer": {
     "pitch": "Nepriklausomas BMW kodavimas, diagnostika ir retrofitai visame Dubline ir Airijoje — gyvai arba nuotoliniu būdu per ENET.",

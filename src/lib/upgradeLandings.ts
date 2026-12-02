@@ -1,4 +1,5 @@
 import type { ServicePage } from './servicePages';
+import { CARPLAY_EXTRAS, CARPLAY_PRICE } from './priceText';
 
 // Service landings from the owner's SEO brief (section 13) that had no page
 // yet. Each targets its own search intent — no city-swapped duplicates.
@@ -7,6 +8,7 @@ import type { ServicePage } from './servicePages';
 export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
   'bmw-carplay-activation-ireland': {
     slug: 'bmw-carplay-activation-ireland',
+    quoteService: 'carplay',
     galleryMatch: ['carplay'],
     metaTitle: 'BMW CarPlay Activation Ireland | Remote or Mobile, Nationwide',
     metaDescription:
@@ -16,7 +18,8 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
     h1: 'BMW CarPlay Activation Anywhere in Ireland',
     heroSub:
       'Cork, Galway, Limerick, Waterford or a farm in Donegal — if your BMW has the right head unit, CarPlay can usually be activated remotely. You plug a laptop into the car, we do the rest over the connection.',
-    price: { amount: 150, text: 'From €150 (NBT Evo) · €220 on iDrive 7 (MGU)' },
+    price: { amount: CARPLAY_PRICE.nbt, text: `From €${CARPLAY_PRICE.nbt} (NBT Evo) · €${CARPLAY_PRICE.mgu} on iDrive 7 (MGU)` },
+    extras: CARPLAY_EXTRAS,
     intro: [
       'You do not need to be near Dublin to get CarPlay on a BMW. CarPlay activation is software work, so on most NBT Evo and iDrive 7 cars it can be done remotely: you connect a Windows laptop to the OBD port with an ENET cable (around €15 online), open a screen-share, and we activate, test and hand back the car in one session.',
       'Before anything is booked we check your VIN. BMWs from 2016 onwards — NBT Evo (roughly 2016–2019) or iDrive 7 (2020 onwards) — have good chances. On BMWs built before 2016 CarPlay cannot be activated, and we tell you that straight away instead of selling you something that will not work.',
@@ -64,6 +67,7 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
 
   'bmw-fullscreen-carplay': {
     slug: 'bmw-fullscreen-carplay',
+    quoteService: 'carplay',
     galleryMatch: ['fullscreen','carplay'],
     metaTitle: 'BMW Fullscreen CarPlay | Widescreen NBT Evo Ireland',
     metaDescription:
@@ -73,7 +77,8 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
     h1: 'BMW Fullscreen CarPlay — Use the Whole Screen',
     heroSub:
       'On many BMWs with the 10.25" widescreen, CarPlay opens in a smaller window with a BMW panel beside it. Where your software supports it, we set CarPlay to fill the full width of the display.',
-    price: { amount: 150, text: 'Included with CarPlay activation on supported cars · from €150' },
+    price: { amount: CARPLAY_PRICE.nbt, text: `Included with CarPlay activation on supported cars · from €${CARPLAY_PRICE.nbt}` },
+    extras: CARPLAY_EXTRAS,
     intro: [
       'BMW’s widescreen displays are wide and short, and on NBT Evo cars CarPlay often appears as a box with a strip of BMW information next to it. Maps and album art end up smaller than they need to be.',
       'On supported builds the CarPlay view can be switched to use the whole display. Whether your car supports it depends on the head unit and its software level — some ID5 cars need the ID6 software update first. We check this from your VIN before you book, and if fullscreen is not possible on your build we say so.',
@@ -114,6 +119,7 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
 
   'bmw-id4-to-id6-upgrade': {
     slug: 'bmw-id4-to-id6-upgrade',
+    quoteService: 'id6',
     galleryMatch: ['id6','id4','idrive update'],
     metaTitle: 'BMW ID4 to ID6 Upgrade Ireland | NBT Evo + CarPlay, €300',
     metaDescription:
@@ -167,6 +173,7 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
 
   'bmw-6wa-to-6wb-retrofit': {
     slug: 'bmw-6wa-to-6wb-retrofit',
+    quoteService: '6wb',
     galleryMatch: ['6wb','cluster'],
     metaTitle: 'BMW 6WB Digital Cluster Retrofit Ireland | 6WA → 6WB',
     metaDescription:
@@ -219,6 +226,7 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
 
   'bmw-idrive-upgrade-ireland': {
     slug: 'bmw-idrive-upgrade-ireland',
+    quoteService: 'idrive upgrade',
     galleryMatch: ['id6','idrive','screen upgrade','carplay'],
     metaTitle: 'BMW iDrive Upgrade Ireland | ID6, CarPlay & Maps',
     metaDescription:
