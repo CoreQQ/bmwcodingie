@@ -17,5 +17,5 @@ const ID6_WITH_JAPAN = comboPrice(['japan', 'id6'], 'id6', 'nbt-evo')?.amount ??
 export const CALL_OUT_TEXT = `call-out €${CALL_OUT.base} around Dublin, €${CALL_OUT.perKm.toFixed(2)}/km beyond`;
 
 export const CARPLAY_EXTRAS = `Extras, only if your car needs them: Wi-Fi antenna +€${ANTENNA} (some builds, for wireless CarPlay) · ${CALL_OUT_TEXT} · remote: no call-out`;
-export const JAPAN_EXTRAS = `Extras: NBT Evo still on ID4/ID5 — ID6 update +€${ID6_WITH_JAPAN} · ${CALL_OUT_TEXT}`;
+export const JAPAN_EXTRAS = `Extras: NBT Evo still on ID4/ID5 — ID6 update +€${ID6_WITH_JAPAN} · ${CALL_OUT_TEXT} · remote: no call-out`;
 export const JAPAN_DEALER_EXTRAS = `Extras: ID6 update +€${ID6_WITH_JAPAN} per car on NBT Evo still on ID4/ID5 · one call-out per visit: €${CALL_OUT.base} around Dublin, €${CALL_OUT.perKm.toFixed(2)}/km beyond`;

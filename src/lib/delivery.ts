@@ -17,8 +17,14 @@ const HARDWARE =
 /** True when a job's wording sounds like fitting parts — never offered remotely. */
 export const looksLikeHardware = (text: string): boolean => HARDWARE.test(text);
 
+/** Jobs the owner has said can be done either way, whatever the wording
+ *  ("TCB hardware considerations" in the Japan description): the Japan → EU
+ *  conversion (owner, 3 Dec 2026: "remote for Japan to EU — yes"). */
+const EITHER_WAY = /japan/i;
+
 export function deliveryFor(s: Pick<Service, 'title' | 'description'> & { delivery?: string | null }): Delivery {
   const set = (s.delivery ?? '').toLowerCase();
   if (set === 'remote' || set === 'mobile' || set === 'both') return set;
+  if (EITHER_WAY.test(s.title)) return 'both';
   return HARDWARE.test(`${s.title} ${s.description}`) ? 'mobile' : 'both';
 }

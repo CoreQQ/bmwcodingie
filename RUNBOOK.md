@@ -361,7 +361,9 @@ Bookings made on 11 Nov carry an "11.11 offer" note in their message
   (ENET + screen-share — no address, no call-out). Remote is offered only for
   jobs done over ENET: catalogue rows whose `deliveryFor()` is not `mobile`
   (set **Delivery** per service in /admin/services, else it is guessed from
-  the wording — "hardware", "retrofit", "ID6"… → in-person only).
+  the wording — "hardware", "retrofit", "ID6"… → in-person only). Japan → EU
+  is remote-capable by the owner's decision (3 Dec 2026, `EITHER_WAY` in
+  `lib/delivery.ts`).
 - **Get a price** (`/#quote`, Hero "Request a quote", "Request a quote →" on
   every service page, /models "Get a quote"): model/year, service, WhatsApp
   number only. Posts to `/api/booking` with `consultation: true, kind: 'quote'`
