@@ -110,7 +110,8 @@ export async function Hero({ settings }: { settings: SiteSettings }) {
 
           {/* Quiet secondary paths for people not ready to message yet. */}
           <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-            <a href="#contact" className="underline-offset-4 hover:text-ink hover:underline">{t('quoteLink')}</a>
+            {/* Opens the short price form (model, service, WhatsApp) — not the booking form. */}
+            <a href="#quote" className="underline-offset-4 hover:text-ink hover:underline">{t('quoteLink')}</a>
             <span aria-hidden="true">·</span>
             <a href="#services" className="underline-offset-4 hover:text-ink hover:underline">{t('servicesLink')}</a>
             <span aria-hidden="true">·</span>

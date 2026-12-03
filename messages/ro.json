@@ -153,7 +153,8 @@
     "q10": "Există un specialist în codare BMW aproape de mine?",
     "a10": "Dacă ești în Dublin, Kildare, Wicklow sau Meath, da: suntem un serviciu mobil și venim la tine acasă sau la serviciu. În restul Irlandei, majoritatea codărilor se fac de la distanță: conectezi un laptop la mașină cu un cablu ENET, iar noi facem restul.",
     "q11": "Pot să-mi codez singur BMW-ul cu o aplicație?",
-    "a11": "Aplicații precum BimmerCode se descurcă cu setările simple de confort și mulți proprietari le folosesc. Nu pot face însă lucrările care necesită coduri de activare sau software nou: Apple CarPlay, hărți de navigație, conversia unei mașini din Japonia, actualizarea iDrive. Pentru acestea se apelează de obicei la un specialist."
+    "a11": "Aplicații precum BimmerCode se descurcă cu setările simple de confort și mulți proprietari le folosesc. Nu pot face însă lucrările care necesită coduri de activare sau software nou: Apple CarPlay, hărți de navigație, conversia unei mașini din Japonia, actualizarea iDrive. Pentru acestea se apelează de obicei la un specialist.",
+    "xmasNote": "Ofertă de Crăciun până pe 6 ianuarie: −{pct}% la manoperă — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. Taxa de deplasare nu se reduce."
   },
   "Contact": {
     "eyebrow": "07 / Programare",
@@ -212,7 +213,20 @@
     "vinOptionalLabel": "VIN — toate cele 17 caractere (opțional)",
     "carServiceMissing": "Spune-ne modelul / anul BMW și serviciul de care ai nevoie.",
     "addressMissing": "Adaugă adresa sau zona, ca să știm unde venim.",
-    "phoneError": "Introdu un număr de telefon valid, de ex. 087 123 4567 sau +353 87 123 4567."
+    "phoneError": "Introdu un număr de telefon valid, de ex. 087 123 4567 sau +353 87 123 4567.",
+    "modeLabel": "De ce ai nevoie?",
+    "modeBook": "Programează-te",
+    "modeQuote": "Află prețul",
+    "quoteIntro": "Trei câmpuri și îți trimitem prețul pentru mașina ta — fără dată, adresă sau VIN.",
+    "quoteWhatsappLabel": "Număr WhatsApp",
+    "quoteNoteLabel": "Notă (opțional)",
+    "quoteVinNote": "Dacă prețul depinde de configurația exactă, îți cerem pe WhatsApp VIN-ul complet de 17 caractere.",
+    "quoteButton": "Primește prețul",
+    "quoteSent": "Mulțumim — îți scriem în curând pe WhatsApp cu prețul pentru mașina ta.",
+    "visitRemote": "Codare de la distanță",
+    "visitRemoteHint": "Oriunde în Irlanda. Conectezi la mașină un laptop cu Windows și un cablu ENET, iar noi codăm prin partajarea ecranului. Fără taxă de deplasare.",
+    "visitRemoteUnavailable": "Nu pentru acest serviciu — e nevoie de mașină la fața locului.",
+    "remoteNotForService": "Acest serviciu necesită mașina la fața locului — alege una dintre celelalte două opțiuni."
   },
   "Footer": {
     "pitch": "Coding, diagnostic și retrofit BMW independent, în Dublin și în toată Irlanda — la fața locului sau la distanță prin ENET.",

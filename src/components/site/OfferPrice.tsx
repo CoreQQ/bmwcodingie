@@ -3,10 +3,21 @@ import { OFFER, OFFER_ON, priceParts } from '@/lib/season';
 /**
  * A price line as written ("From €150"), or — during an offer (Black Friday,
  * Christmas) — every amount struck through with the offer price beside it and
- * a −10% tag. No hooks, so it renders the same on the server and in client
+ * a "−10% · until 6 Jan" tag. No hooks, so it renders the same on the server and in client
  * components.
  */
-export function OfferPrice({ text, tag = true }: { text: string; tag?: boolean }) {
+export function OfferPrice({
+  text,
+  tag = true,
+  until,
+}: {
+  text: string;
+  tag?: boolean;
+  /** When the offer ends, as shown beside the −10% ("until 6 Jan"). Localised
+   *  pages pass their own wording; English is the default. The regular price
+   *  stays visible, struck through, so both prices and the end date show. */
+  until?: string;
+}) {
   if (!OFFER_ON) return <>{text}</>;
   const parts = priceParts(text);
   if (!parts.some((p) => 'was' in p)) return <>{text}</>;
@@ -33,7 +44,7 @@ export function OfferPrice({ text, tag = true }: { text: string; tag?: boolean }
               : { background: OFFER.accent, color: '#0c0f14' }
           }
         >
-          −{OFFER.pct}%
+          −{OFFER.pct}% · {until ?? `until ${OFFER.untilShort}`}
         </span>
       )}
     </>

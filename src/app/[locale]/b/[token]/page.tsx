@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { unstable_noStore as noStore } from 'next/cache';
-import { CalendarCheck, Clock3, XCircle, CircleSlash, MessageCircle, Phone, Wrench, Car, MapPin } from 'lucide-react';
+import { CalendarCheck, Clock3, XCircle, CircleSlash, MessageCircle, Phone, Wrench, Car, MapPin, Laptop } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Logo } from '@/components/site/Logo';
 import { AutoRefresh } from '@/components/site/AutoRefresh';
@@ -109,6 +109,9 @@ export default async function BookingStatus({
               <Row icon={MapPin} k="Where" v={visitAddress ? `We come to you · ${visitAddress}` : 'We come to you'} />
             )}
             {visitType === 'meet' && <Row icon={MapPin} k="Where" v="We'll send you the spot to meet — no call-out fee" />}
+            {visitType === 'remote' && (
+              <Row icon={Laptop} k="Where" v="Remote session — a Windows laptop and an ENET cable at the car, no call-out fee" />
+            )}
             {b.service && <Row icon={Wrench} k="Service" v={b.service} />}
             {b.bmw_model && <Row icon={Car} k="Car" v={b.bmw_model} />}
           </div>

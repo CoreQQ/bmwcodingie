@@ -5,6 +5,7 @@ import type { ServicePage } from './servicePages';
 export const EXTRA_LANDINGS: Record<string, ServicePage> = {
   'bmw-hidden-features': {
     slug: 'bmw-hidden-features',
+    quoteService: 'hidden features',
     price: { amount: 80, text: 'From €80 per session · single settings from €40, combined' },
     metaTitle: 'BMW Hidden Features Coding Dublin | From €80',
     metaDescription: 'Enable BMW hidden features in Dublin or remotely across Ireland: Video in Motion, digital speed, folding mirrors, welcome lights and more. Reversible, pay on completion.',
@@ -54,6 +55,7 @@ export const EXTRA_LANDINGS: Record<string, ServicePage> = {
   },
   'bmw-reverse-camera-retrofit': {
     slug: 'bmw-reverse-camera-retrofit',
+    quoteService: 'reverse camera',
     price: { text: 'Quoted per car after a VIN check (camera, wiring and coding)' },
     metaTitle: 'BMW Reverse Camera Retrofit Dublin | OEM-Style',
     metaDescription: 'Factory-style BMW reverse camera retrofits in Dublin: OEM camera, proper wiring and iDrive coding with guidance lines. F and G series. See it working, pay on completion.',
@@ -101,6 +103,7 @@ export const EXTRA_LANDINGS: Record<string, ServicePage> = {
   },
   'bmw-cruise-control-retrofit': {
     slug: 'bmw-cruise-control-retrofit',
+    quoteService: 'cruise',
     price: { text: 'Quoted per car — coding only, or genuine parts plus coding' },
     metaTitle: 'BMW Cruise Control Retrofit Dublin | Coding or Parts',
     metaDescription: 'Cruise control for your BMW: free VIN check tells you if coding alone enables it or which genuine parts are needed. Mobile visit around Dublin or remote coding across Ireland.',

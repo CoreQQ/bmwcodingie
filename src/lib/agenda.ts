@@ -41,7 +41,9 @@ export function jobLine(b: AgendaLead): string {
         : ' · 📍 you go to them — no address yet'
       : b.visit_type === 'meet'
         ? ' · 🤝 they come to you'
-        : '';
+        : b.visit_type === 'remote'
+          ? ' · 💻 remote (ENET)'
+          : '';
   return `  ${b.status === 'confirmed' ? '✅' : '⏳'} ${esc(b.slot_time ?? '')} — ${chat ? `<a href="${chat}">${name}</a>` : name}${b.service ? ` · ${esc(b.service)}` : ''}${where}`;
 }
 

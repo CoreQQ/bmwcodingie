@@ -153,7 +153,8 @@
     "q10": "Is there a BMW coding specialist near me?",
     "a10": "If you are in Dublin, Kildare, Wicklow or Meath, yes — we are a mobile BMW coding service and come to your home or work. Anywhere else in Ireland, most coding is done remotely: you plug a laptop into the car with an ENET cable and we do the rest.",
     "q11": "Can I code my BMW myself with an app?",
-    "a11": "Apps such as BimmerCode handle simple comfort settings, and many owners use them. They cannot do work that needs activation codes or new software — Apple CarPlay, navigation maps, a Japanese import conversion, an iDrive update — and that is what most people book a specialist for."
+    "a11": "Apps such as BimmerCode handle simple comfort settings, and many owners use them. They cannot do work that needs activation codes or new software — Apple CarPlay, navigation maps, a Japanese import conversion, an iDrive update — and that is what most people book a specialist for.",
+    "xmasNote": "Christmas offer until 6 January: −{pct}% on the work — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. The call-out fee is not discounted."
   },
   "Contact": {
     "eyebrow": "07 / Book",
@@ -212,7 +213,20 @@
     "vinOptionalLabel": "VIN — all 17 characters (optional)",
     "carServiceMissing": "Please tell us your BMW model / year and the service you need.",
     "addressMissing": "Please add your address or area so we know where to come.",
-    "phoneError": "Please enter a valid phone number, e.g. 087 123 4567 or +353 87 123 4567."
+    "phoneError": "Please enter a valid phone number, e.g. 087 123 4567 or +353 87 123 4567.",
+    "modeLabel": "What do you need?",
+    "modeBook": "Book a slot",
+    "modeQuote": "Get a price",
+    "quoteIntro": "Three details and we reply with the price for your car — no date, address or VIN needed.",
+    "quoteWhatsappLabel": "WhatsApp number",
+    "quoteNoteLabel": "Note (optional)",
+    "quoteVinNote": "If the price depends on your exact build, we’ll ask for the full 17-character VIN on WhatsApp.",
+    "quoteButton": "Get my price",
+    "quoteSent": "Thanks — we’ll message you on WhatsApp with the price for your car shortly.",
+    "visitRemote": "Remote coding",
+    "visitRemoteHint": "Anywhere in Ireland. You connect a Windows laptop and an ENET cable to the car; we code over screen-share. No call-out fee.",
+    "visitRemoteUnavailable": "Not for this service — it needs the car in person.",
+    "remoteNotForService": "This service needs the car in person — please choose one of the other two options."
   },
   "Footer": {
     "pitch": "Independent BMW coding, diagnostics and retrofits across Dublin and Ireland — in person or remotely over ENET.",

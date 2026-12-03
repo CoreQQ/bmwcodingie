@@ -153,7 +153,8 @@
     "q10": "Czy w mojej okolicy jest specjalista od kodowania BMW?",
     "a10": "Jeśli jesteś w Dublinie, Kildare, Wicklow lub Meath — tak: działamy mobilnie i przyjeżdżamy pod dom lub do pracy. W pozostałej części Irlandii większość kodowania robimy zdalnie: podłączasz laptop do auta kablem ENET, a resztą zajmujemy się my.",
     "q11": "Czy mogę zakodować BMW samodzielnie aplikacją?",
-    "a11": "Aplikacje takie jak BimmerCode radzą sobie z prostymi ustawieniami komfortu i wielu właścicieli z nich korzysta. Nie wykonają jednak prac wymagających kodów aktywacyjnych lub nowego oprogramowania: Apple CarPlay, map nawigacji, konwersji auta z Japonii, aktualizacji iDrive. Po to zwykle umawia się specjalistę."
+    "a11": "Aplikacje takie jak BimmerCode radzą sobie z prostymi ustawieniami komfortu i wielu właścicieli z nich korzysta. Nie wykonają jednak prac wymagających kodów aktywacyjnych lub nowego oprogramowania: Apple CarPlay, map nawigacji, konwersji auta z Japonii, aktualizacji iDrive. Po to zwykle umawia się specjalistę.",
+    "xmasNote": "Oferta świąteczna do 6 stycznia: −{pct}% na robociznę — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. Opłata za dojazd bez rabatu."
   },
   "Contact": {
     "eyebrow": "07 / Rezerwacja",
@@ -212,7 +213,20 @@
     "vinOptionalLabel": "VIN — wszystkie 17 znaków (opcjonalnie)",
     "carServiceMissing": "Podaj model / rok BMW i potrzebną usługę.",
     "addressMissing": "Podaj adres lub okolicę, żebyśmy wiedzieli, dokąd przyjechać.",
-    "phoneError": "Podaj poprawny numer telefonu, np. 087 123 4567 lub +353 87 123 4567."
+    "phoneError": "Podaj poprawny numer telefonu, np. 087 123 4567 lub +353 87 123 4567.",
+    "modeLabel": "Czego potrzebujesz?",
+    "modeBook": "Zarezerwuj termin",
+    "modeQuote": "Poznaj cenę",
+    "quoteIntro": "Trzy pola i odeślemy cenę dla Twojego auta — bez daty, adresu i VIN.",
+    "quoteWhatsappLabel": "Numer WhatsApp",
+    "quoteNoteLabel": "Uwagi (opcjonalnie)",
+    "quoteVinNote": "Jeśli cena zależy od dokładnej wersji auta, poprosimy o pełny 17-znakowy VIN na WhatsApp.",
+    "quoteButton": "Poproś o cenę",
+    "quoteSent": "Dziękujemy — wkrótce napiszemy na WhatsApp z ceną dla Twojego auta.",
+    "visitRemote": "Kodowanie zdalne",
+    "visitRemoteHint": "W całej Irlandii. Podłączasz do auta laptopa z Windows i kabel ENET, kodujemy przez udostępnianie ekranu. Bez opłaty za dojazd.",
+    "visitRemoteUnavailable": "Nie dla tej usługi — wymaga obecności auta.",
+    "remoteNotForService": "Ta usługa wymaga obecności auta — wybierz jedną z dwóch pozostałych opcji."
   },
   "Footer": {
     "pitch": "Niezależne kodowanie, diagnostyka i retrofity BMW na terenie Dublina i całej Irlandii — na miejscu lub zdalnie przez ENET.",

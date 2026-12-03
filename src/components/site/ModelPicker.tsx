@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from 'react';
 import { Check, X, HelpCircle, Sparkles } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { CarModel, CategoryWithServices, ModelCompatibility, SiteSettings } from '@/lib/types';
 import { waLink } from '@/lib/waMessage';
+import { saveQuoteHandoff } from '@/lib/quoteHandoff';
 
 export function ModelPicker({
   models,
@@ -18,6 +19,7 @@ export function ModelPicker({
   settings: SiteSettings;
 }) {
   const t = useTranslations('ModelPicker');
+  const locale = useLocale();
   const STATUS_META = {
     yes: { label: t('available'), icon: Check, cls: 'border-bmw/40 bg-bmw/10 text-bmw' },
     no: { label: t('notAvailable'), icon: X, cls: 'border-m-red/40 bg-m-red/10 text-m-red' },
@@ -52,15 +54,15 @@ export function ModelPicker({
     const message = titles.length
       ? `I'd like a quote for my ${selectedModel.label}: ${titles.join(', ')}.`
       : `I have a ${selectedModel.label} — can you tell me what's possible?`;
-    sessionStorage.setItem(
-      'bmw_quote_handoff',
-      JSON.stringify({
-        bmw_model: `${selectedModel.chassis_code} (${selectedModel.label})`,
-        service: titles.length === 1 ? titles[0] : 'Multiple — see message',
-        message,
-      }),
-    );
-    window.location.href = '/#contact';
+    // "Get a quote for this model" opens the short price form, not booking.
+    saveQuoteHandoff({
+      bmw_model: `${selectedModel.chassis_code} (${selectedModel.label})`,
+      service: titles.length === 1 ? titles[0] : 'Multiple — see message',
+      message,
+      mode: 'quote',
+    });
+    // Stay in the visitor's language (the home page is translated).
+    window.location.href = `${locale === 'en' ? '' : `/${locale}`}/#quote`;
   }
 
   if (models.length === 0) {

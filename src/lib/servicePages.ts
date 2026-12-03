@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { seoDescription, seoTitle } from './seoText';
+import { CARPLAY_EXTRAS, CARPLAY_PRICE, JAPAN_DEALER_EXTRAS, JAPAN_EXTRAS, JAPAN_PRICE } from './priceText';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bmwcoding.ie';
 
@@ -32,6 +33,18 @@ export type ServicePage = {
   upgrades?: { title: string; body: string; slug: string }[];
   /** Case-insensitive words; gallery photos whose caption contains one are shown as real work. */
   galleryMatch?: string[];
+  /** The job this page is about, filled into the form on the home page: a
+   *  word that finds the catalogue service ("carplay"), else the page's own
+   *  service name is used. Generic pages leave it out. */
+  quoteService?: string;
+  /** Extra charges, shown under the price on their own line (not discounted). */
+  extras?: string;
+  /** What the customer gets, as a short checklist in the hero. */
+  heroPoints?: string[];
+  /** A link shown beside the price (e.g. owners' page → dealers' page). */
+  priceLink?: { slug: string; label: string };
+  /** Replaces the hero call to action with one WhatsApp button (dealers). */
+  bulkCta?: { label: string; waMessage: string; note: string };
 };
 
 // Reusable honest closing note shown on every page.
@@ -99,7 +112,9 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
 
   'apple-carplay-activation-dublin': {
     slug: 'apple-carplay-activation-dublin',
-    price: { amount: 150, text: '€150 on NBT Evo · €220 on iDrive 7 (MGU) · one-off, no subscription' },
+    price: { amount: CARPLAY_PRICE.nbt, text: `€${CARPLAY_PRICE.nbt} on NBT Evo · €${CARPLAY_PRICE.mgu} on iDrive 7 (MGU) · one-off, no subscription` },
+    extras: CARPLAY_EXTRAS,
+    quoteService: 'carplay',
     galleryMatch: ['carplay'],
     metaTitle: 'BMW Apple CarPlay Activation Dublin | From €150',
     metaDescription:
@@ -156,6 +171,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
 
   'bmw-android-auto-activation': {
     slug: 'bmw-android-auto-activation',
+    quoteService: 'android auto',
     // NBT Evo ID6 (owner, 10 Nov 2026): €150 for Android Auto alone, €250
     // together with the CarPlay activation and the antenna.
     price: { amount: 150, text: 'New (beta): €150 on NBT Evo (ID6), without CarPlay activation and antenna — €250 with both · €200 on iDrive 7 (MGU) · iDrive 8.5 from €400 · iDrive 8 per car' },
@@ -214,6 +230,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
 
   'bmw-diagnostics-dublin': {
     slug: 'bmw-diagnostics-dublin',
+    quoteService: 'diagnostics',
     price: { amount: 80, text: 'Full ISTA scan with written summary — from €80' },
     galleryMatch: ['diagnos','ista'],
     metaTitle: 'BMW Diagnostics Dublin | ISTA Fault Scan From €80',
@@ -323,7 +340,17 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
 
   'japan-import-bmw-conversion-ireland': {
     slug: 'japan-import-bmw-conversion-ireland',
-    price: { amount: 250, text: '€250 on NBT Evo · €300 on iDrive 7 (MGU) · Apple CarPlay included' },
+    price: { amount: JAPAN_PRICE.nbt, text: `€${JAPAN_PRICE.nbt} on NBT Evo · €${JAPAN_PRICE.mgu} on iDrive 7 (MGU) · Apple CarPlay included` },
+    extras: JAPAN_EXTRAS,
+    // Owner brief, 2 Dec 2026: what the customer gets, at the top.
+    heroPoints: [
+      'English menus instead of Japanese',
+      'Irish FM stations — the full European band, not 76–90 MHz',
+      'European maps and navigation',
+      'Apple CarPlay on compatible systems',
+    ],
+    priceLink: { slug: 'japanese-import-bmw-conversion-for-dealers', label: 'Dealer with several cars? Trade conversions' },
+    quoteService: 'japan',
     galleryMatch: ['japan'],
     metaTitle: 'BMW Japan to EU Conversion Ireland | Japanese Imports',
     metaDescription:
@@ -335,7 +362,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'Full Japan-to-EU conversion for imported BMWs in Ireland. Region change, navigation FSC and European maps, ETC mirror handling and TCB checks so a JDM import works properly here.',
     intro: [
       'A Japanese import BMW is built for the JDM market — its navigation, radio bands, language and some convenience modules are set up for Japan, not Ireland. Converting it is a regular job for us: we change the region so the car runs as a European model, apply the navigation FSC activation code and load European maps, and address the details that catch imports out, like the ETC mirror module and TCB considerations.',
-      'The work is available in Ireland, in person around Dublin and the surrounding counties. Because every import is slightly different, we confirm exactly what your specific car needs first — JDM specs vary by year and build, and an honest scope up front saves time and cost.',
+      'The work is available in person around Dublin and the surrounding counties, or remotely anywhere in Ireland with a Windows laptop and an ENET cable at your end. Because every import is slightly different, we confirm exactly what your specific car needs first — JDM specs vary by year and build, and an honest scope up front saves time and cost.',
       'In plain terms: the menus change from Japanese to English, the radio picks up Irish stations instead of stopping at 90 MHz, the sat nav shows Ireland and Europe instead of Japan, and Apple CarPlay is activated as part of the same job.',
     ],
     includedHeading: 'What a Japan to EU conversion covers',
@@ -366,7 +393,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { q: 'Can you code Japanese import BMWs for Ireland?', a: 'Yes. Japan to EU conversion is a regular job — region change, navigation FSC, European maps, ETC mirror handling and TCB checks. Send the details and we will tell you exactly what your car needs.' },
       { q: 'Will the navigation work with European maps?', a: 'On compatible systems we apply the navigation FSC activation code and install European maps so the navigation works here. We confirm your head unit supports it before booking.' },
       { q: 'What is the ETC mirror issue on imports?', a: 'Japanese imports often have an ETC toll module tied to the mirror that can cause faults here. We handle it as part of a proper conversion.' },
-      { q: 'How long does a conversion take?', a: 'Most conversions are completed in a single in-person session, though map installation and FSC activation can add time depending on the system.' },
+      { q: 'How long does a conversion take?', a: 'Most conversions are completed in a single session, in person or remote, though map installation and FSC activation can add time depending on the system.' },
       { q: 'Can you change a BMW from Japanese to English?', a: 'Yes. The language change is part of the conversion: menus, instrument cluster messages and voice prompts move from Japanese to English (or another European language). On a Japanese-market car the English option is often missing from the settings altogether, which is why it has to be converted rather than just selected.' },
       { q: 'My Japanese import BMW radio only goes up to 90 MHz — can that be fixed?', a: 'Yes. Japan uses a different FM band, so an import only tunes 76–90 MHz and misses most Irish stations. The conversion sets the radio to the European band, with no band expander needed.' },
       { q: 'How much does a Japan to EU conversion cost?', a: '€250 on NBT Evo (most 2016–2019 cars) and €300 on iDrive 7 (2020 onwards), with Apple CarPlay activation included in both. If an NBT Evo car is still on ID4/ID5 software, the ID6 update is €100 more.' },
@@ -387,7 +414,15 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
   // a discount.
   'japanese-import-bmw-conversion-for-dealers': {
     slug: 'japanese-import-bmw-conversion-for-dealers',
-    price: { amount: 250, text: '€250 per car on NBT Evo · €300 on iDrive 7 (MGU) · Apple CarPlay included · several cars in one visit' },
+    price: { amount: JAPAN_PRICE.nbt, text: `€${JAPAN_PRICE.nbt} per car on NBT Evo · €${JAPAN_PRICE.mgu} on iDrive 7 (MGU) · Apple CarPlay included · several cars in one visit` },
+    extras: JAPAN_DEALER_EXTRAS,
+    // Owner brief, 2 Dec 2026: one button to the WhatsApp chat for a batch quote.
+    bulkCta: {
+      label: 'Get a quote for multiple cars',
+      waMessage: 'Hi — I’m a dealer and would like a quote for several Japanese import BMWs. Number of cars: … VINs: ',
+      note: 'Several BMWs in one visit. One call-out fee. An invoice for each car.',
+    },
+    quoteService: 'japan',
     galleryMatch: ['japan'],
     metaTitle: 'Japanese Import BMW Conversion for Dealers | Ireland',
     metaDescription:
@@ -443,6 +478,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
 
   'bmw-map-updates-fsc-codes': {
     slug: 'bmw-map-updates-fsc-codes',
+    quoteService: 'fsc',
     price: { text: 'Quoted per car after a VIN check — depends on the system and map region' },
     galleryMatch: ['map'],
     metaTitle: 'BMW Navigation Map Update Ireland | Maps & FSC Codes',

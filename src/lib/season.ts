@@ -78,10 +78,10 @@ export const NOV11 = {
 
 /** What the price displays, the calculator, the assistants and the bot say. */
 export const OFFER = NOV11_ON
-  ? { name: '11.11', emoji: '🛍️', pct: NOV11.pct, until: NOV11.until, accent: '#ff7a1a', tag: 'filled' as const, noticeKey: NOV11_NOTICE_KEY }
+  ? { name: '11.11', emoji: '🛍️', pct: NOV11.pct, until: NOV11.until, untilShort: 'today', accent: '#ff7a1a', tag: 'filled' as const, noticeKey: NOV11_NOTICE_KEY }
   : BF_ON
-  ? { name: 'Black Friday', emoji: '🏷️', pct: BF.pct, until: BF.until, accent: '#ffd23f', tag: 'filled' as const, noticeKey: BF_NOTICE_KEY }
-  : { name: 'Christmas', emoji: '🎄', pct: XMAS.pct, until: XMAS.until, accent: '#ff5a6a', tag: XMAS.tag, noticeKey: XMAS_NOTICE_KEY };
+  ? { name: 'Black Friday', emoji: '🏷️', pct: BF.pct, until: BF.until, untilShort: '30 Nov', accent: '#ffd23f', tag: 'filled' as const, noticeKey: BF_NOTICE_KEY }
+  : { name: 'Christmas', emoji: '🎄', pct: XMAS.pct, until: XMAS.until, untilShort: '6 Jan', accent: '#ff5a6a', tag: XMAS.tag, noticeKey: XMAS_NOTICE_KEY };
 
 export const offerPrice = (eur: number): number => Math.round((eur * (100 - OFFER.pct)) / 100);
 

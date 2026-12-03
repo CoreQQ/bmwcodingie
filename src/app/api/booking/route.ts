@@ -54,9 +54,16 @@ export async function POST(req: Request) {
   // Where the job happens. Without this the customer and Alex each assumed the
   // other was travelling, which is exactly how a booking turns into "what
   // arrival?" the day before.
+  // 'remote' (2 Dec 2026): coded over ENET and a screen-share — no address,
+  // no call-out. The address is kept only when we travel to the car.
   const rawVisit = String(body.visit_type ?? '').trim().toLowerCase();
-  const visit_type = rawVisit === 'mobile' || rawVisit === 'meet' ? rawVisit : null;
-  const visit_address = String(body.visit_address ?? '').trim().slice(0, 300) || null;
+  const visit_type = rawVisit === 'mobile' || rawVisit === 'meet' || rawVisit === 'remote' ? rawVisit : null;
+  const visit_address = visit_type === 'mobile' ? String(body.visit_address ?? '').trim().slice(0, 300) || null : null;
+  // The form only offers remote for jobs done over ENET; anything else that
+  // arrives as remote is still accepted (never lose a lead) — the Telegram
+  // card flags it (bookingLines).
+  // "Get a price" on the site: car, job and number only — no slot, no place.
+  const kind = body.kind === 'quote' ? ('quote' as const) : undefined;
 
   // Requested slot — optional. slot_date must be a plain YYYY-MM-DD date.
   const rawDate = String(body.slot_date ?? '').trim().slice(0, 10);
@@ -71,7 +78,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'phone' }, { status: 400 });
   }
 
-  const lead = { name, contact, bmw_model, service, message, slot_date, slot_time, visitType: visit_type ?? undefined, visitAddress: visit_address ?? undefined, source: source ?? undefined, howHeard: how_heard ?? undefined, contactPref: contact_pref ?? undefined, landing: landing ?? undefined, device: foreign && device ? `${device} · 🌍 ${country} — outside service area` : device, language, dwell };
+  const lead = { name, contact, bmw_model, service, message, slot_date, slot_time, kind, visitType: visit_type ?? undefined, visitAddress: visit_address ?? undefined, source: source ?? undefined, howHeard: how_heard ?? undefined, contactPref: contact_pref ?? undefined, landing: landing ?? undefined, device: foreign && device ? `${device} · 🌍 ${country} — outside service area` : device, language, dwell };
   const sb = getSupabaseAdmin();
 
   // No DB configured yet — accept the lead so the form still works in preview,

@@ -20,6 +20,7 @@ import { Footer } from '@/components/site/Footer';
 import { ChatWidgetLazy as ChatWidget } from '@/components/site/ChatWidgetLazy';
 import { MobileActionBar } from '@/components/site/MobileActionBar';
 import { getCatalog, getGallery, getReviews, getSettings } from '@/lib/data';
+import { deliveryFor } from '@/lib/delivery';
 
 // Serve cached HTML for fast TTFB/LCP. Admin edits revalidate the site
 // on demand (see refreshSite in admin/actions.ts); this is the safety
@@ -62,6 +63,8 @@ export default async function HomePage({
   ]);
 
   const serviceOptions = catalog.flatMap((c) => c.services.map((s) => s.title));
+  // Jobs that can be done over ENET — the booking form offers "Remote coding" for these only.
+  const remoteServices = catalog.flatMap((c) => c.services.filter((s) => deliveryFor(s) !== 'mobile').map((s) => s.title));
 
   return (
     <div className="grain relative min-h-screen">
@@ -84,7 +87,7 @@ export default async function HomePage({
         <HowItWorksSteps />
         <WhyUs />
         <Faq />
-        <Contact settings={settings} serviceOptions={serviceOptions} />
+        <Contact settings={settings} serviceOptions={serviceOptions} remoteServices={remoteServices} />
         <Guides />
       </main>
       <Footer settings={settings} />

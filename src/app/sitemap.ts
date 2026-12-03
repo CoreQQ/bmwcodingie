@@ -40,10 +40,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
       priority,
+      // Same set as the page's own hreflang tags, x-default included.
       alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, localeUrl(l, path)]),
-        ),
+        languages: {
+          ...Object.fromEntries(routing.locales.map((l) => [l, localeUrl(l, path)])),
+          'x-default': localeUrl(routing.defaultLocale, path),
+        },
       },
     })),
   );

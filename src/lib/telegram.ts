@@ -4,6 +4,7 @@ import { bizChatLinkFor } from './phone';
 import { tapToCopyVins } from './vin';
 import { BF, BF_ON, NOV11, NOV11_ON, XMAS, XMAS_ON } from './season';
 import { getSupabaseAdmin } from './supabase';
+import { looksLikeHardware } from './delivery';
 
 const TG_TOKEN = process.env.TG_TOKEN;
 const TG_CHAT_ID = process.env.TG_CHAT_ID;
@@ -304,8 +305,11 @@ export type Lead = {
   source?: string;
   /** "How did you hear about us" — customer-selected. */
   howHeard?: string;
-  /** Where the job happens: 'mobile' (we travel) or 'meet' (Alex names a spot). */
+  /** Where the job happens: 'mobile' (we travel), 'meet' (Alex names a spot)
+   *  or 'remote' (ENET + screen-share, no address). */
   visitType?: string;
+  /** 'quote': the site's "Get a price" form — car, job and number only. */
+  kind?: 'quote';
   /** The customer's address or area, when they asked us to come to them. */
   visitAddress?: string;
   /** Preferred contact channel/time, free text. */
@@ -348,7 +352,10 @@ export function confirmReply(name: string, slot: string, token?: string, visitTy
       ? " I'll come to you — just confirm the address and where the car will be parked."
       : visitType === 'meet'
         ? ' I\'ll send you the exact spot to meet — no call-out fee on this one.'
-        : '';
+        : visitType === 'remote'
+          ? // Short: the whole reply is a copy button, 256 characters at most.
+            " Remote: laptop + ENET cable at the car — I'll send the steps."
+          : '';
   return `Hi ${shortName(name)}! Your BMW coding slot${s} is confirmed ✅${where}${link}`;
 }
 
@@ -382,7 +389,11 @@ function bookingKeyboard(
 export function bookingLines(lead: Lead): string[] {
   const slot = formatSlot(lead.slot_date, lead.slot_time);
   const lines = [
-    slot ? '📅 <b>New booking request</b>' : '🚗 <b>New BMW Coding IE enquiry</b>',
+    slot
+      ? '📅 <b>New booking request</b>'
+      : lead.kind === 'quote'
+        ? '💶 <b>Price request</b> — reply on WhatsApp with the price'
+        : '🚗 <b>New BMW Coding IE enquiry</b>',
     '━━━━━━━━━━━━━━━━━━━',
     `👤 <b>Name:</b> ${esc(lead.name)}`,
     // A number is a link so one tap opens the chat; anything else stays plain text.
@@ -394,6 +405,10 @@ export function bookingLines(lead: Lead): string[] {
     lines.push(`📍 <b>Wants us to come to them</b>${lead.visitAddress ? `: ${esc(lead.visitAddress)}` : ' — no address given, ask'}`);
   } else if (lead.visitType === 'meet') {
     lines.push('📍 <b>They will travel to you</b> — send them the spot when you confirm (no call-out fee)');
+  } else if (lead.visitType === 'remote') {
+    lines.push('💻 <b>Remote coding</b> — laptop + ENET at their end, no address, no call-out');
+    // The site only offers remote for jobs done over ENET; flag anything else.
+    if (looksLikeHardware(lead.service ?? '')) lines.push('⚠️ This job usually needs the car in person — check before confirming');
   }
   if (lead.bmw_model) lines.push(`🚙 <b>BMW:</b> ${esc(lead.bmw_model)}`);
   if (lead.service) lines.push(`🔧 <b>Service:</b> ${esc(lead.service)}`);
