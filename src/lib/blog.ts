@@ -275,7 +275,7 @@ export const BLOG_POSTS: BlogPost[] = [
         bullets: [
           'Apple CarPlay activation — €150 on NBT Evo, €220 on MGU (no subscription)',
           'Wi-Fi antenna fitted (for wireless CarPlay on some builds) — +€30',
-          'iDrive ID4/ID5 → ID6 update — €300 with Apple CarPlay activation included (+€100 with a Japan → EU conversion)',
+          'iDrive ID4/ID5 → ID6 update — €300 with Apple CarPlay activation included (+€150 with a Japan → EU conversion, €400 together)',
           'Android Auto activation — €200 on iDrive 7 (MGU), new: €150 on NBT Evo with ID6 (without CarPlay activation and antenna; €250 with both) — iDrive 8 quoted per car',
           'Full ISTA diagnostics with written summary — from €80',
           'Video in Motion — from €60',
@@ -593,7 +593,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'How it is done',
         paragraphs: [
           'The update is applied with dealer-level tools over an ENET connection, either remotely with your own Windows laptop or at your car around Dublin. It takes a while, so the car needs a stable battery supply during the session — we send a short checklist beforehand.',
-          'The update is €300 and Apple CarPlay activation is included in that price — both are done in the same session. With a Japan → EU conversion the update is +€100.',
+          'The update is €300 and Apple CarPlay activation is included in that price — both are done in the same session. With a Japan → EU conversion the update is +€150 — €400 for both.',
         ],
       },
       {

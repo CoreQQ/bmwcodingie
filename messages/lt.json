@@ -36,10 +36,10 @@
     "title1": "BMW kodavimas Airijoje",
     "title2": "CarPlay, iDrive ir Japan → EU",
     "servicesLine": "Apple CarPlay · Japan → EU · iDrive · Diagnostika · Modernizavimas",
-    "lead": "Profesionalus BMW kodavimas ir modernizavimas Dubline ir visoje Airijoje. Atvykstame pas jus arba koduojame nuotoliniu būdu.",
+    "lead": "Profesionalus BMW ir MINI kodavimas ir modernizavimas Dubline ir visoje Airijoje. Atvykstame pas jus arba koduojame nuotoliniu būdu.",
     "ctaCheck": "Patikrinti savo BMW",
     "ctaWhatsapp": "Rašyti per WhatsApp",
-    "benefit1": "BMW specialistas",
+    "benefit1": "BMW ir MINI specialistas",
     "benefit2": "Atvykstame pas jus",
     "benefit3": "Nuotolinis kodavimas",
     "benefit4": "OEM lygio sprendimai",
@@ -154,7 +154,9 @@
     "a10": "Jei esate Dubline, Kildare, Wicklow ar Meath – taip: dirbame mobiliai ir atvykstame į namus ar darbovietę. Kitur Airijoje daugumą kodavimo atliekame nuotoliniu būdu: prijungiate nešiojamąjį kompiuterį prie automobilio ENET kabeliu, o visa kita padarome mes.",
     "q11": "Ar galiu užkoduoti BMW pats, naudodamas programėlę?",
     "a11": "Tokios programėlės kaip BimmerCode susitvarko su paprastais komforto nustatymais, ir daug savininkų jomis naudojasi. Tačiau jos neatlieka darbų, kuriems reikia aktyvavimo kodų ar naujos programinės įrangos: Apple CarPlay, navigacijos žemėlapių, japoniško automobilio konversijos, iDrive atnaujinimo. Dėl to dažniausiai ir kreipiamasi į specialistą.",
-    "xmasNote": "Kalėdinis pasiūlymas iki sausio 6 d.: −{pct}% darbams — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. Atvykimo mokesčiui nuolaida netaikoma."
+    "xmasNote": "Kalėdinis pasiūlymas iki sausio 6 d.: −{pct}% darbams — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. Wi-Fi antenai (€30) ir atvykimo mokesčiui nuolaida netaikoma.",
+    "q12": "Ar koduojate MINI Cooper?",
+    "a12": "Taip. F serijos MINI Cooper (nuo 2014 m.: F54 Clubman, F55/F56 Hatch, F57 Convertible, F60 Countryman) turi tą pačią elektroniką kaip BMW, todėl koduojame juos tais pačiais įrankiais: Apple CarPlay aktyvavimas, kur jį palaiko multimedijos sistema, paslėptos funkcijos, diagnostika ir ID4/ID5 → ID6 atnaujinimas (€400–€500, tikslią kainą patvirtiname pagal VIN)."
   },
   "Contact": {
     "eyebrow": "07 / Rezervacija",
@@ -229,7 +231,7 @@
     "remoteNotForService": "Šiai paslaugai reikia automobilio vietoje — pasirinkite vieną iš kitų dviejų variantų."
   },
   "Footer": {
-    "pitch": "Nepriklausomas BMW kodavimas, diagnostika ir retrofitai visame Dubline ir Airijoje — gyvai arba nuotoliniu būdu per ENET.",
+    "pitch": "Nepriklausomas BMW ir MINI kodavimas, diagnostika ir retrofitai visame Dubline ir Airijoje — gyvai arba nuotoliniu būdu per ENET.",
     "contactHeading": "Kontaktai",
     "hoursHeading": "Darbo laikas",
     "navigateHeading": "Naršyti",
@@ -243,7 +245,7 @@
     "navBook": "Rezervuoti",
     "whatsappLine": "WhatsApp {number}",
     "copyright": "© {year} BMW Coding IE · Dublinas, Airija",
-    "trademark": "Nesusiję ir nepatvirtinti BMW AG. BMW yra jos savininko prekės ženklas."
+    "trademark": "Nesusiję ir nepatvirtinti BMW AG. BMW ir MINI yra jų savininko prekių ženklai."
   },
   "ChatWidget": {
     "greeting": "Sveiki! Aš esu BMW Coding IE asistentas. Klauskite apie mūsų paslaugas, kainas ar tai, ar jūsų automobilį galima užkoduoti — mielai padėsiu.",
@@ -308,7 +310,7 @@
   },
   "HomeMetadata": {
     "title": "BMW kodavimas Dubline — diagnostika ir retrofitai",
-    "description": "BMW kodavimas Dubline — ISTA diagnostika, kodavimas ir retrofitai, gyvai arba nuotoliniu būdu per ENET. CarPlay, Android Auto, foninis apšvietimas, greičio palaikymo sistema, konversijos iš Japonijos į ES. F ir G serijos."
+    "description": "BMW ir MINI kodavimas Dubline — ISTA diagnostika, kodavimas ir retrofitai, gyvai arba nuotoliniu būdu per ENET. CarPlay, Android Auto, foninis apšvietimas, greičio palaikymo sistema, konversijos iš Japonijos į ES. F ir G serijos."
   },
   "Reviews": {
     "eyebrow": "Atsiliepimai",
@@ -358,7 +360,7 @@
   },
   "Christmas": {
     "title": "Kalėdinis pasiūlymas: 10% nuolaida visiems darbams",
-    "body": "Iki sausio 6 d.: CarPlay, kodavimas, japoniškų automobilių konversija į EU, retrofitai ir diagnostika. Kainos svetainėje jau su nuolaida; atvykimo mokesčiui nuolaida netaikoma.",
+    "body": "Iki sausio 6 d.: CarPlay, kodavimas, japoniškų automobilių konversija į EU, retrofitai ir diagnostika. Kainos svetainėje jau su nuolaida; Wi-Fi antenai (€30) ir atvykimo mokesčiui nuolaida netaikoma.",
     "cta": "Žiūrėti kainas"
   },
   "BlackFriday": {
@@ -501,9 +503,9 @@
   },
   "Why": {
     "eyebrow": "Kodėl BMWCODINGIE",
-    "heading": "Tik BMW ir kokybiškai",
-    "p1Title": "BMW specialistas",
-    "p1Body": "Tik BMW, kiekvieną dieną — F ir G serijų kodavimas, modernizavimas ir diagnostika.",
+    "heading": "Tik BMW ir MINI, kokybiškai",
+    "p1Title": "BMW ir MINI specialistas",
+    "p1Body": "Tik BMW ir MINI, kiekvieną dieną — BMW F ir G serijų bei MINI F serijos kodavimas, modernizavimas ir diagnostika.",
     "p2Title": "Dilerio lygio įrankiai",
     "p2Body": "ISTA, E-Sys ir originali BMW programinė įranga, o ne pigus OBD adapteris.",
     "p3Title": "Patikrinta prieš registraciją",

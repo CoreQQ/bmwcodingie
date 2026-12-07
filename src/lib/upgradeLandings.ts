@@ -1,5 +1,5 @@
 import type { ServicePage } from './servicePages';
-import { CARPLAY_EXTRAS, CARPLAY_PRICE } from './priceText';
+import { CARPLAY_EXTRAS, CARPLAY_PRICE, ID6_WITH_JAPAN_TEXT } from './priceText';
 
 // Service landings from the owner's SEO brief (section 13) that had no page
 // yet. Each targets its own search intent — no city-swapped duplicates.
@@ -123,14 +123,14 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
     galleryMatch: ['id6','id4','idrive update'],
     metaTitle: 'BMW ID4 to ID6 Upgrade Ireland | NBT Evo + CarPlay, €300',
     metaDescription:
-      'Update an NBT Evo BMW from ID4 or ID5 to the ID6 interface: the newer tile menu, with Apple CarPlay activation included. €300, or +€100 with a Japan → EU conversion. Dublin & remote.',
+      'Update an NBT Evo BMW from ID4 or ID5 to the ID6 interface: the newer tile menu, with Apple CarPlay activation included. €300, or ' + ID6_WITH_JAPAN_TEXT + ' with a Japan → EU conversion. Dublin & remote.',
     serviceName: 'BMW iDrive ID4 to ID6 Upgrade',
     eyebrow: 'iDrive software · NBT Evo',
     h1: 'BMW iDrive ID4 → ID6 Upgrade',
     heroSub:
       'Early NBT Evo cars shipped with the older ID4 or ID5 software. Updating the same head unit to ID6 gives you the newer tile-based menu — and Apple CarPlay is activated in the same job, included in the price.',
-    // Owner, 1 Nov 2026: €300 with CarPlay in it; +€100 on top of a Japan conversion.
-    price: { amount: 300, text: '€300 · Apple CarPlay activation included · €350 together with a Japan → EU conversion' },
+    // Owner, 1 Nov 2026: €300 with CarPlay in it; 7 Dec 2026: €400 together with a Japan conversion (+€150).
+    price: { amount: 300, text: '€300 · Apple CarPlay activation included · €400 together with a Japan → EU conversion' },
     intro: [
       'ID4, ID5 and ID6 are software versions of the same NBT Evo head unit, not different hardware. Cars built around 2016–2017 often still run ID4, which looks dated and does not support CarPlay. Updating the software to ID6 brings the live-tile home screen and the newer menus, and opens the door to CarPlay activation.',
       'The update is done with dealer-level tools over an ENET connection — remotely with your own laptop, or at your car around Dublin. Your settings, radio presets and coding are checked afterwards.',
@@ -163,6 +163,7 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
       { q: 'Is it reversible?', a: 'It is a software update to a newer official version. There is normally no reason to go back, and nothing physical is changed.' },
     ],
     related: [
+      { slug: 'mini-cooper-coding-dublin', label: 'MINI ID4/ID5 → ID6 (€400–€500)' },
       { slug: 'bmw-carplay-activation-ireland', label: 'CarPlay activation across Ireland' },
       { slug: 'bmw-fullscreen-carplay', label: 'fullscreen CarPlay' },
       { slug: 'bmw-idrive-upgrade-ireland', label: 'all iDrive upgrade options' },

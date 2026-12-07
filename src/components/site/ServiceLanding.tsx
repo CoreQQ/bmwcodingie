@@ -10,6 +10,8 @@ import { MobileActionBar } from './MobileActionBar';
 import Image from 'next/image';
 import { BLOG_POSTS } from '@/lib/blog';
 import { OfferPrice } from './OfferPrice';
+import { OFFER, OFFER_ON } from '@/lib/season';
+import { OFFER_RULE } from '@/lib/pricing';
 import { Snowfall, XmasGlow } from './Snowfall';
 import { QuoteLink } from './QuoteLink';
 
@@ -43,6 +45,9 @@ export async function ServiceLanding({
     : [];
 
   const wa = waLink(settings.whatsapp, p.waMessage);
+  // One rule for every offer (pricing.ts) — and the prices written in the
+  // page text are the regular ones, so say so.
+  const regularNote = `Struck-through prices are the regular ones, as are the prices in the text below. ${OFFER.name} offer until ${OFFER.until}: −${OFFER.pct}% ${OFFER_RULE}.`;
   // The job this page is about, filled into the form on the home page: the
   // catalogue's own name for it when there is one, so the booking form can
   // tell whether it may be done remotely.
@@ -69,7 +74,7 @@ export async function ServiceLanding({
         // The business entity is defined once in the layout; point at it so
         // Google sees one provider, not a second, thinner copy per page.
         provider: { '@id': `${SITE_URL}/#business` },
-        brand: { '@type': 'Brand', name: 'BMW' },
+        brand: { '@type': 'Brand', name: p.brand ?? 'BMW' },
         ...(p.price?.amount
           ? {
               offers: {
@@ -207,8 +212,23 @@ export async function ServiceLanding({
                 )}
               </div>
             )}
-            {/* Extra charges on their own line, at their regular price. */}
-            {p.extras && <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-faint">{p.extras}</p>}
+            {/* Extra charges on their own line: work (the ID6 update) with its
+                offer price, parts and the call-out at their own price. */}
+            {p.extras && (
+              <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-faint">
+                Extras:{' '}
+                {p.extras.map((x, i) => (
+                  <span key={i}>
+                    {i > 0 && ' · '}
+                    {x.discounted ? <OfferPrice text={x.text} tag={false} /> : x.text}
+                  </span>
+                ))}
+              </p>
+            )}
+            {/* During an offer, say which figure is which and what the discount covers. */}
+            {OFFER_ON && p.price?.text.includes('€') && (
+              <p className="mt-1 max-w-2xl text-[12px] leading-relaxed text-faint">{regularNote}</p>
+            )}
             {ctaRow()}
             <p className="mt-6 flex items-center gap-2 text-sm text-faint">
               <MapPin size={15} className="text-[color:var(--page-accent)]" /> In person across Dublin, Kildare, Wicklow &amp; Meath · remote across Ireland
@@ -237,6 +257,11 @@ export async function ServiceLanding({
                         </li>
                       ))}
                     </ul>
+                    {OFFER_ON && p.included.some((it) => it.includes('€')) && (
+                      <p className="mt-4 text-[12px] leading-relaxed text-faint">
+                        Regular prices — −{OFFER.pct}% on the work until {OFFER.until}.
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -341,6 +366,11 @@ export async function ServiceLanding({
                 </div>
               ))}
             </div>
+            {OFFER_ON && p.faqs.some((f) => f.a.includes('€')) && (
+              <p className="mt-6 max-w-3xl text-sm leading-relaxed text-faint">
+                Prices in these answers are regular prices. {OFFER.name} offer until {OFFER.until}: −{OFFER.pct}% {OFFER_RULE}.
+              </p>
+            )}
             <p className="mt-6 max-w-3xl text-sm leading-relaxed text-faint">{HONEST_COMPATIBILITY_NOTE}</p>
           </div>
         </section>

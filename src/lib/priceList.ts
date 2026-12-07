@@ -3,6 +3,7 @@ import {
   ANDROID_AUTO_WITH_CARPLAY,
   CALL_OUT,
   MIN_JOB,
+  OFFER_RULE,
   PRICE_ITEMS,
   antennaInAndroidAuto,
   comboPrice,
@@ -39,6 +40,7 @@ function inclusions(item: PriceItem, unit: Unit): string[] {
   if (item.id === 'android-auto' && unit === 'nbt-evo') out.push('beta');
   if (item.id === 'remote-start') out.push('from the key · app from €300');
   if (item.id === 'apps') out.push('not BMW’s own');
+  if (item.id === 'mini-id6') out.push('up to €500 — you confirm from the VIN');
   return out;
 }
 
@@ -57,7 +59,7 @@ function offerLines(): string[] {
   if (BF_ON) out.push(`🏷️ <b>Black Friday — now:</b> −${BF.pct}% on jobs done ${BF.dates} · Wi-Fi antenna included with CarPlay · not on top of 11.11`);
   else if (BF_SOON) out.push(`🏷️ Black Friday — coming: −${BF.pct}% on jobs done ${BF.dates} · Wi-Fi antenna included with CarPlay`);
   if (XMAS_ON) out.push(`🎄 <b>Christmas — now:</b> −${XMAS.pct}% on the work until ${XMAS.until}`);
-  if (out.length && (NOV11_ON || BF_ON || XMAS_ON)) out.push('<i>Prices above are the regular ones; the discount is on the work, never the call-out.</i>');
+  if (out.length && (NOV11_ON || BF_ON || XMAS_ON)) out.push(`<i>Prices above are the regular ones; the discount is ${OFFER_RULE}.</i>`);
   return out;
 }
 
@@ -89,7 +91,7 @@ export function priceListText(): string {
   lines.push('• ID4/ID5 + Android Auto together — <i>not set yet: you confirm</i>');
 
   lines.push('', '<b>Extras & rules</b>');
-  for (const a of ADD_ONS) lines.push(`• ${a.label} — +${eur(a.price)}`);
+  for (const a of ADD_ONS) lines.push(`• ${a.label} — +${eur(a.price)} · never discounted`);
   lines.push(
     `• Minimum job — <b>${eur(MIN_JOB)}</b> per visit or remote session (small settings combine up to it)`,
     `• Call-out — ${eur(CALL_OUT.base)} around Dublin, then €${CALL_OUT.perKm.toFixed(2)}/km from west Dublin · remote: none`,

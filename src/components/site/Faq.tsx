@@ -14,7 +14,8 @@ export function Faq() {
   const t = useTranslations('Faq');
   // 8–11 answer the searches people actually type (Nov 2026): what coding is,
   // what it costs, "near me", and doing it with an app.
-  const FAQS = [8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 11].map((i) => ({
+  // 12: "Do you code MINI Cooper too?" (owner, 7 Dec 2026).
+  const FAQS = [8, 9, 12, 10, 1, 2, 3, 4, 5, 6, 7, 11].map((i) => ({
     q: t(`q${i}` as Parameters<typeof t>[0]),
     a: t(`a${i}` as Parameters<typeof t>[0]),
     // The price answer keeps the regular prices; during the Christmas offer
