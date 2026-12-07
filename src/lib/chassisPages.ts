@@ -45,7 +45,7 @@ type UpgradeKey =
 const UPGRADE: Record<UpgradeKey, { title: string; body: string; slug: string }> = {
   carplayEvo: { title: 'Apple CarPlay — €150', body: 'Activated by coding on NBT Evo (ID5/ID6) cars, wireless on most ID6 builds. Early ID4 software needs the ID6 update first.', slug: 'apple-carplay-activation-dublin' },
   carplayMgu: { title: 'Apple CarPlay — €220', body: 'Activated on iDrive 7 (MGU) cars, wireless as standard. iDrive 8 and 8.5 are priced per car after a VIN check.', slug: 'apple-carplay-activation-dublin' },
-  carplayLate: { title: 'Apple CarPlay — from €150', body: 'Possible on cars fitted with NBT Evo; earlier NBT and CIC units need different hardware. Your VIN tells us which you have.', slug: 'bmw-carplay-activation-ireland' },
+  carplayLate: { title: 'Apple CarPlay — from €150', body: 'Possible on cars fitted with NBT Evo; the earlier NBT gets wired CarPlay + Android Auto (€200), CIC needs different hardware. Your VIN tells us which you have.', slug: 'bmw-carplay-activation-ireland' },
   androidAuto: { title: 'Android Auto — from €150', body: 'New: native on NBT Evo with ID6 — €150 without CarPlay activation and antenna, €250 with both. €200 on iDrive 7 (MGU); iDrive 8 per car. Confirmed from your VIN.', slug: 'bmw-android-auto-activation' },
   id6: { title: 'iDrive ID4 → ID6 + CarPlay — €300', body: 'Software update for NBT Evo cars still on the older list-style menu, with Apple CarPlay activation included in the price.', slug: 'bmw-id4-to-id6-upgrade' },
   fullscreen: { title: 'Fullscreen CarPlay', body: 'CarPlay across the whole 10.25" widescreen instead of a window, where the software supports it.', slug: 'bmw-fullscreen-carplay' },
@@ -78,7 +78,7 @@ const CHASSIS: ChassisFacts[] = [
     ],
     faq: {
       q: 'Can you activate CarPlay on my F30?',
-      a: 'If it is a 2016+ car with NBT Evo (ID5/ID6), usually yes — including wireless on most ID6 builds. On F30s built before 2016 CarPlay cannot be activated, but plenty of other coding still applies. Send your year and VIN-derived build and we confirm.',
+      a: 'If it is a 2016+ car with NBT Evo (ID5/ID6), usually yes — including wireless on most ID6 builds. On earlier F30s with the NBT unit (iDrive 4) wired CarPlay and Android Auto can be coded for €200; cars with CIC cannot have CarPlay, but plenty of other coding still applies. Send your year and VIN-derived build and we confirm.',
     },
     related: ['bmw-g20-coding', 'bmw-f32-coding', 'bmw-f10-coding'],
     upgrades: ['carplayEvo','id6','fullscreen','cluster6wb','maps','camera','japan','hidden'],

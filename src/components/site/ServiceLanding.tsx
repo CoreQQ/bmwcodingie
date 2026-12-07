@@ -212,6 +212,8 @@ export async function ServiceLanding({
                 )}
               </div>
             )}
+            {/* A fixed price beside the main one (the older NBT), never struck through. */}
+            {p.fixedPrice && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{p.fixedPrice}</p>}
             {/* Extra charges on their own line: work (the ID6 update) with its
                 offer price, parts and the call-out at their own price. */}
             {p.extras && (

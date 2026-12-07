@@ -37,5 +37,10 @@ export const JAPAN_DEALER_EXTRAS: ExtraPart[] = [
 ];
 export const CODING_EXTRAS: ExtraPart[] = [{ text: CALL_OUT_TEXT }, { text: 'remote: no call-out' }];
 
+const NBT_WIRED = PRICE_ITEMS.find((i) => i.id === 'nbt-wired')?.price.nbt ?? 0;
+/** The older NBT's own line beside the CarPlay / Android Auto price — never
+ *  struck through: a fixed price that offers do not discount (owner, 7 Dec 2026). */
+export const NBT_WIRED_TEXT = `Older NBT (iDrive 4, roughly 2013–2016): wired CarPlay + Android Auto together €${NBT_WIRED} — a fixed price, not part of offers`;
+
 /** Body text (included lists, FAQs) for the ID6 update next to the conversion. */
 export const ID6_WITH_JAPAN_TEXT = `+€${ID6_WITH_JAPAN} (€${JAPAN_PRICE.nbt + ID6_WITH_JAPAN} together)`;
