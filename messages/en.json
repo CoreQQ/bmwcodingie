@@ -36,10 +36,10 @@
     "title1": "BMW Coding Ireland",
     "title2": "CarPlay, iDrive & Japan → EU",
     "servicesLine": "Apple CarPlay · Japan → EU · iDrive · Diagnostics · Retrofits",
-    "lead": "Professional BMW coding and retrofit services across Dublin & Ireland. Mobile service and remote coding available.",
+    "lead": "Professional BMW and MINI coding and retrofit services across Dublin & Ireland. Mobile service and remote coding available.",
     "ctaCheck": "Check your BMW",
     "ctaWhatsapp": "WhatsApp us",
-    "benefit1": "BMW Specialist",
+    "benefit1": "BMW & MINI Specialist",
     "benefit2": "Mobile Service",
     "benefit3": "Remote Coding Available",
     "benefit4": "OEM-Level Solutions",
@@ -154,7 +154,9 @@
     "a10": "If you are in Dublin, Kildare, Wicklow or Meath, yes — we are a mobile BMW coding service and come to your home or work. Anywhere else in Ireland, most coding is done remotely: you plug a laptop into the car with an ENET cable and we do the rest.",
     "q11": "Can I code my BMW myself with an app?",
     "a11": "Apps such as BimmerCode handle simple comfort settings, and many owners use them. They cannot do work that needs activation codes or new software — Apple CarPlay, navigation maps, a Japanese import conversion, an iDrive update — and that is what most people book a specialist for.",
-    "xmasNote": "Christmas offer until 6 January: −{pct}% on the work — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. The call-out fee is not discounted."
+    "xmasNote": "Christmas offer until 6 January: −{pct}% on the work — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. The Wi-Fi antenna (€30) and the call-out fee are not discounted.",
+    "q12": "Do you code MINI Cooper too?",
+    "a12": "Yes. F-series MINI Cooper (2014 onwards: F54 Clubman, F55/F56 Hatch, F57 Convertible, F60 Countryman) uses the same electronics as BMW, so we code it with the same tools: Apple CarPlay activation where the head unit supports it, hidden features, diagnostics and the ID4/ID5 → ID6 update (€400–€500, confirmed from your VIN)."
   },
   "Contact": {
     "eyebrow": "07 / Book",
@@ -229,7 +231,7 @@
     "remoteNotForService": "This service needs the car in person — please choose one of the other two options."
   },
   "Footer": {
-    "pitch": "Independent BMW coding, diagnostics and retrofits across Dublin and Ireland — in person or remotely over ENET.",
+    "pitch": "Independent BMW and MINI coding, diagnostics and retrofits across Dublin and Ireland — in person or remotely over ENET.",
     "contactHeading": "Contact",
     "hoursHeading": "Hours",
     "navigateHeading": "Navigate",
@@ -243,7 +245,7 @@
     "navBook": "Book",
     "whatsappLine": "WhatsApp {number}",
     "copyright": "© {year} BMW Coding IE · Dublin, Ireland",
-    "trademark": "Not affiliated with or endorsed by BMW AG. BMW is a trademark of its owner."
+    "trademark": "Not affiliated with or endorsed by BMW AG. BMW and MINI are trademarks of their owner."
   },
   "ChatWidget": {
     "greeting": "Hi! I'm the BMW Coding IE assistant. Ask me about our services, pricing, or whether your car is codable — I'm happy to help.",
@@ -308,7 +310,7 @@
   },
   "HomeMetadata": {
     "title": "BMW Coding Ireland | CarPlay, iDrive & Japan to EU",
-    "description": "BMW coding specialists in Dublin and across Ireland: Apple CarPlay activation, Japan to EU conversion, iDrive upgrades and diagnostics. Mobile and remote."
+    "description": "BMW and MINI coding specialists in Dublin and across Ireland: Apple CarPlay activation, Japan to EU conversion, iDrive upgrades and diagnostics. Mobile and remote."
   },
   "Reviews": {
     "eyebrow": "Reviews",
@@ -358,7 +360,7 @@
   },
   "Christmas": {
     "title": "Christmas offer: 10% off all work",
-    "body": "Until 6 January: CarPlay, coding, Japan → EU conversions, retrofits and diagnostics. The prices on the site already show the discount; the call-out fee is not discounted.",
+    "body": "Until 6 January: CarPlay, coding, Japan → EU conversions, retrofits and diagnostics. The prices on the site already show the discount; the Wi-Fi antenna (€30) and the call-out fee are not discounted.",
     "cta": "See the prices"
   },
   "BlackFriday": {
@@ -501,9 +503,9 @@
   },
   "Why": {
     "eyebrow": "Why BMWCODINGIE",
-    "heading": "BMW only, done properly",
-    "p1Title": "BMW specialist",
-    "p1Body": "Only BMW, every day — F and G series coding, retrofits and diagnostics.",
+    "heading": "BMW and MINI only, done properly",
+    "p1Title": "BMW & MINI specialist",
+    "p1Body": "Only BMW and MINI, every day — F and G series BMW and F-series MINI coding, retrofits and diagnostics.",
     "p2Title": "Dealer-level tools",
     "p2Body": "ISTA, E-Sys and genuine BMW software, not a generic OBD dongle.",
     "p3Title": "Checked before booking",

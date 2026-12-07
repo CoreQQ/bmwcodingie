@@ -379,10 +379,29 @@ Bookings made on 11 Nov carry an "11.11 offer" note in their message
   the job sounds like hardware), confirm reply, agenda, reminders, `/b/<token>`.
 
 Prices on service pages: base prices via `OfferPrice` (struck + offer price +
-"−10% · until 6 Jan" during an offer); **extras** (antenna, ID6, call-out) on
-a separate line at regular price — built from `pricing.ts` in
-`lib/priceText.ts`. FAQ q9 shows the offer prices under the answer while
-Christmas runs (`Faq.xmasNote`, computed from pricing.ts).
+"−10% · until 6 Jan" during an offer); **extras** on a separate line, built
+from `pricing.ts` in `lib/priceText.ts`. FAQ q9 shows the offer prices under
+the answer while Christmas runs (`Faq.xmasNote`, computed from pricing.ts).
+
+**One discount rule (owner, 7 Dec 2026) — `OFFER_RULE` in pricing.ts:** an
+offer's −10% is on the WORK (every PRICE_ITEM, the ID6 update and its
+surcharges, the €80 minimum) and never on the Wi-Fi antenna (a part, always
+€30) or the call-out. The calculator discounts `work = total − parts` only;
+page extras show the ID6 surcharge struck/offer and the antenna/call-out
+plain; pages say "struck-through = regular, prices in the text are regular";
+the bot (/prices, Telegram card, WhatsApp + site-chat prompts) states the same
+rule. Checks: CarPlay NBT Evo + antenna + call-out = €185 (€135+30+20);
+Japan → EU + ID6 = €400 regular, €360 on offer.
+
+Tariffs set 7 Dec 2026: ID4/ID5 → ID6 €300 alone (CarPlay included), **+€150
+with the Japan → EU conversion (€400 together; was €350)**; **MINI ID4/ID5 → ID6
+€400–€500** (`mini-id6`, "from €400", confirmed from the VIN).
+
+**MINI (7 Dec 2026):** we code F-series MINI too. Page
+`/mini-cooper-coding-dublin` (EXTRA_LANDINGS, schema brand MINI, in the
+sitemap and footer); MINI in the home lead/why/footer, FAQ q12 (6 languages),
+business schema brands, llms.txt, assistant prompts. R-series and the 2024+
+MINI are "ask first" — never promised.
 
 ## SEO surface (don't regress)
 

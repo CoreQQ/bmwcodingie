@@ -1,8 +1,75 @@
 import type { ServicePage } from './servicePages';
+import { CODING_EXTRAS, MINI_ID6_PRICE } from './priceText';
 
 // Standalone service landings that don't fit the chassis or county templates:
 // high-intent searches with their own dedicated pages.
 export const EXTRA_LANDINGS: Record<string, ServicePage> = {
+  // Owner, 7 Dec 2026: "add across the site that we do MINI Coopers too" —
+  // MINI ID4/ID5 → ID6 is €400–500. F-series MINI shares BMW's electronics
+  // and tools; nothing here is promised beyond what the VIN confirms.
+  'mini-cooper-coding-dublin': {
+    slug: 'mini-cooper-coding-dublin',
+    brand: 'MINI',
+    quoteService: 'MINI',
+    price: { amount: 80, text: `MINI ID4/ID5 → ID6 update €${MINI_ID6_PRICE.from} to €${MINI_ID6_PRICE.to} · coding from €80 per visit or session` },
+    extras: CODING_EXTRAS,
+    galleryMatch: ['mini'],
+    metaTitle: 'MINI Cooper Coding Dublin | CarPlay, ID6 & Hidden Features',
+    metaDescription:
+      `MINI Cooper coding in Dublin & Ireland: CarPlay activation, hidden features, ISTA diagnostics and the ID4/ID5 → ID6 update from €${MINI_ID6_PRICE.from}. We come to you.`,
+    serviceName: 'MINI Cooper Coding',
+    eyebrow: 'MINI Cooper · Dublin & Ireland',
+    h1: 'MINI Cooper Coding Dublin — CarPlay, ID6 Update & Hidden Features',
+    heroPoints: [
+      'Apple CarPlay activation where the head unit supports it',
+      'ID4/ID5 → ID6 update — the newer menus',
+      'Hidden features and comfort settings',
+      'ISTA diagnostics with a written summary',
+    ],
+    heroSub:
+      'The same dealer-level coding we do on BMW, on your MINI: Apple CarPlay activation, the ID4/ID5 → ID6 update, hidden features and diagnostics — at your home or work around Dublin, or remotely across Ireland.',
+    intro: [
+      'MINI Cooper models from 2014 onwards share their electronics with BMW, so we code them with the same dealer-level tools we use on BMW every day: ISTA, E-Sys and genuine BMW software, not a generic OBD dongle. CarPlay activation, the ID4/ID5 → ID6 update, comfort coding and diagnostics work the same way on a MINI.',
+      'We come to your MINI at home or work around Dublin, Kildare, Wicklow and Meath, and most software coding can also be done remotely anywhere in Ireland with a Windows laptop and an ENET cable. Every job starts with your VIN, so you know what your exact car can have, and what it costs, before anything is booked.',
+    ],
+    includedHeading: 'What we do on a MINI',
+    included: [
+      'Apple CarPlay activation on supported head units — one-off, no subscription',
+      `ID4/ID5 → ID6 update: €${MINI_ID6_PRICE.from} to €${MINI_ID6_PRICE.to} depending on the car`,
+      'Hidden features and comfort settings — mirror folding on lock, welcome lights, Start/Stop memory and more, as your build allows',
+      'Video in Motion for the passenger',
+      'Full ISTA diagnostic scan with a written summary',
+      'Every change shown working before you pay',
+    ],
+    modelsHeading: 'MINI models we code',
+    models: [
+      'F56 Hatch (3-door), F55 Hatch (5-door) and F57 Convertible',
+      'F54 Clubman and F60 Countryman',
+      'Head units on ID4, ID5 and ID6 — CarPlay and the ID6 update confirmed from your VIN',
+      'Older R-series MINIs (before 2014) and the newest MINI (2024 onwards): ask first — most of this list does not apply',
+    ],
+    process: [
+      { title: 'Send your MINI’s details', body: 'Model, year and the full VIN from the logbook or the bottom of the windscreen. We confirm what your car can have and the price.' },
+      { title: 'Pick a time', body: 'We come to your MINI around Dublin and the nearby counties, or set up a remote session anywhere in Ireland.' },
+      { title: 'Code and check', body: 'We code the car and show you every change working on the screen.' },
+      { title: 'Pay on completion', body: 'You pay once you have seen it working — card, cash or transfer.' },
+    ],
+    faqs: [
+      { q: 'Do you code MINI as well as BMW?', a: 'Yes. F-series MINI Cooper models (2014 onwards) use the same electronics as BMW, so the coding, CarPlay activation and diagnostics we do on BMW apply to a MINI too.' },
+      { q: 'How much is the ID4/ID5 → ID6 update on a MINI?', a: `€${MINI_ID6_PRICE.from} to €${MINI_ID6_PRICE.to}, depending on the car. We confirm the exact price from your VIN before booking.` },
+      { q: 'Can you activate Apple CarPlay on my MINI?', a: 'On MINIs whose head unit supports it, yes — one-off, no subscription. Send the VIN and we tell you whether your car can have it, and the price, before booking.' },
+      { q: 'Can MINI coding be done remotely?', a: 'Most software coding can, with a Windows laptop and an ENET cable plugged into the car. Anything that needs parts fitted is done in person.' },
+      { q: 'Which MINIs can you not do?', a: 'Older R-series MINIs (before 2014) have very limited coding and no CarPlay, and the newest MINI generation (2024 onwards) runs a different system. Ask first and we will tell you honestly.' },
+    ],
+    related: [
+      { slug: 'apple-carplay-activation-dublin', label: 'Apple CarPlay activation' },
+      { slug: 'bmw-id4-to-id6-upgrade', label: 'iDrive ID4 → ID6 update' },
+      { slug: 'bmw-hidden-features', label: 'hidden features coding' },
+      { slug: 'bmw-diagnostics-dublin', label: 'ISTA diagnostics' },
+      { slug: 'remote-bmw-coding-ireland', label: 'remote coding across Ireland' },
+    ],
+    waMessage: 'Hi — I’d like coding on my MINI. My car is a ',
+  },
   'bmw-hidden-features': {
     slug: 'bmw-hidden-features',
     quoteService: 'hidden features',

@@ -37,8 +37,17 @@ export const PRICE_ITEMS: PriceItem[] = [
     // €300 with CarPlay in it (owner, 1 Nov 2026) — was a €50 add-on.
     id: 'id6',
     label: 'iDrive ID4/ID5 → ID6 update',
-    note: 'NBT Evo — Apple CarPlay activation included · +€100 with the Japan → EU conversion',
+    // With the Japan conversion €400 for both (owner, 7 Dec 2026 — was €350).
+    note: 'NBT Evo — Apple CarPlay activation included · +€150 with the Japan → EU conversion (€400 together)',
     price: { 'nbt-evo': 300, mgu: null, 'mgu-id8': null, 'mgu-id85': null },
+  },
+  {
+    // Owner, 7 Dec 2026: "MINI Cooper ID4/5 to ID6 €400–500".
+    id: 'mini-id6',
+    label: 'MINI ID4/ID5 → ID6 update',
+    note: 'MINI F-series — €400 to €500 depending on the car, confirmed from your VIN',
+    price: { 'nbt-evo': 400, mgu: null, 'mgu-id8': null, 'mgu-id85': null },
+    from: true,
   },
   {
     id: 'android-auto',
@@ -117,11 +126,22 @@ export const PRICE_ITEMS: PriceItem[] = [
   },
 ];
 
+/** Parts, at their own price: an offer never discounts them (owner, 7 Dec
+ *  2026: "no 10% on the antenna, it is €30"). */
 export const ADD_ONS: { id: string; label: string; note?: string; price: number }[] = [
   { id: 'wifi-antenna', label: 'Wi-Fi antenna fitted', note: 'Needed for wireless CarPlay on some builds', price: 30 },
 ];
 
 export const CALL_OUT = { base: 20, perKm: 1.25 };
+
+/**
+ * The one rule for every offer, on the pages, in the calculator and in the
+ * bot (owner, 7 Dec 2026): the discount is on the WORK — every item in
+ * PRICE_ITEMS, the ID6 update and its surcharges included, and the €80
+ * minimum job — never on the Wi-Fi antenna (a part, always €30) or the
+ * call-out (travel).
+ */
+export const OFFER_RULE = 'on the work — not on the Wi-Fi antenna (€30) or the call-out';
 
 /**
  * The smallest job, visit or remote session (owner's decision, 21 Oct 2026):
@@ -165,7 +185,8 @@ export const antennaInAndroidAuto = (selected: string[], unit: HeadUnit) => andr
 /**
  * What an item costs next to the rest of the job (owner, 1 Nov 2026): on NBT
  * Evo Android Auto is +€100 on top of the CarPlay activation (€250 together)
- * and the ID6 update is +€100 on top of the Japan conversion (€350); on iDrive 7
+ * and the ID6 update is +€150 on top of the Japan conversion (€400 — owner,
+ * 7 Dec 2026; was +€100); on iDrive 7
  * the apps are +€100 with the conversion, and the cluster navigation is from
  * €80 with the conversion or the apps (€150 on its own).
  */
@@ -179,7 +200,7 @@ export function comboPrice(
     const carplay = PRICE_ITEMS.find((i) => i.id === 'carplay')?.price['nbt-evo'] ?? 0;
     return { amount: ANDROID_AUTO_WITH_CARPLAY - carplay, with: 'with CarPlay activation' };
   }
-  if (itemId === 'id6' && japan && onNbtEvo(unit)) return { amount: 100, with: 'with the Japan conversion' };
+  if (itemId === 'id6' && japan && onNbtEvo(unit)) return { amount: 150, with: 'with the Japan conversion' };
   if (unit !== 'mgu') return undefined;
   if (itemId === 'apps' && japan) return { amount: 100, with: 'with the Japan conversion' };
   if (itemId === 'cluster-nav' && (japan || selected.includes('apps')))

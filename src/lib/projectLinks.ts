@@ -16,6 +16,7 @@ const SERVICE_RULES: { test: RegExp; slug: string; label: string }[] = [
   { test: /camera/i, slug: 'bmw-reverse-camera-retrofit', label: 'Reverse camera' },
   { test: /cruise/i, slug: 'bmw-cruise-control-retrofit', label: 'Cruise control' },
   { test: /diagnos|ista/i, slug: 'bmw-diagnostics-dublin', label: 'Diagnostics' },
+  { test: /\bmini\b/i, slug: 'mini-cooper-coding-dublin', label: 'MINI coding' },
 ];
 
 // Generic "all F-series / all G-series" pages would match every caption.

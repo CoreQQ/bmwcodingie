@@ -45,9 +45,13 @@ export function PriceCalculator({ contactHref = '/#contact' }: { contactHref?: s
   const toggle = (list: string[], set: (v: string[]) => void, id: string) =>
     set(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
-  const { total, anyFrom, lines, discount } = useMemo(() => {
+  const { total, anyFrom, lines, discount, parts } = useMemo(() => {
     const lines: { label: string; amount: number | null; bundled?: boolean }[] = [];
+    // The work (every service, the ID6 update included) and the parts (the
+    // Wi-Fi antenna) are kept apart: an offer discounts the work only
+    // (OFFER_RULE in pricing.ts) — the antenna is always €30.
     let total = 0;
+    let parts = 0;
     // On iDrive 8.5 nothing is a fixed figure, so the whole estimate is a
     // starting point rather than a quote.
     let anyFrom = isFromUnit(unit);
@@ -78,6 +82,7 @@ export function PriceCalculator({ contactHref = '/#contact' }: { contactHref?: s
       if (!addOns.includes(a.id)) continue;
       lines.push({ label: a.label, amount: a.price });
       total += a.price;
+      parts += a.price;
     }
     // One €40 setting on its own is not a job: the work comes to at least the
     // minimum, and the line says so — adding another setting costs nothing extra.
@@ -85,16 +90,18 @@ export function PriceCalculator({ contactHref = '/#contact' }: { contactHref?: s
       lines.push({ label: `Minimum job is €${MIN_JOB} — add another setting at no extra cost`, amount: MIN_JOB - total });
       total = MIN_JOB;
     }
-    // Black Friday / Christmas: 10% off the work. The call-out is travel, not work.
+    // Black Friday / Christmas: 10% off the work. Not the antenna (a part) and
+    // not the call-out (travel) — the same rule as the pages and the bot.
     let discount = 0;
-    if (OFFER_ON && total > 0) {
-      discount = total - offerPrice(total);
+    const work = total - parts;
+    if (OFFER_ON && work > 0) {
+      discount = work - offerPrice(work);
       lines.push({
         label: BF_ON
-          ? `${OFFER.emoji} Black Friday −${OFFER.pct}% (jobs done ${BF.short})`
+          ? `${OFFER.emoji} Black Friday −${OFFER.pct}% on the work (jobs done ${BF.short})`
           : NOV11_ON
-            ? `${OFFER.emoji} 11.11 −${OFFER.pct}% (book today, work done by ${NOV11.doneBy})`
-            : `${OFFER.emoji} ${OFFER.name} offer −${OFFER.pct}% (until ${OFFER.until})`,
+            ? `${OFFER.emoji} 11.11 −${OFFER.pct}% on the work (book today, work done by ${NOV11.doneBy})`
+            : `${OFFER.emoji} ${OFFER.name} offer −${OFFER.pct}% on the work (until ${OFFER.until})`,
         amount: -discount,
       });
     }
@@ -102,7 +109,7 @@ export function PriceCalculator({ contactHref = '/#contact' }: { contactHref?: s
       lines.push({ label: 'Call-out around Dublin', amount: CALL_OUT.base });
       total += CALL_OUT.base;
     }
-    return { total, anyFrom, lines, discount };
+    return { total, anyFrom, lines, discount, parts };
   }, [picked, addOns, mobile, priceUnit, unit]);
 
   const summary = picked
@@ -293,6 +300,7 @@ export function PriceCalculator({ contactHref = '/#contact' }: { contactHref?: s
             An estimate, not a quote. The exact price is confirmed from your model, year and VIN
             before anything is booked — and you pay on completion, once you have seen it working.
             {unit === 'unknown' && ' Prices shown assume NBT Evo; MGU differs on some items.'}
+            {OFFER_ON && (parts > 0 || mobile) && ` The −${OFFER.pct}% is on the work: the Wi-Fi antenna and the call-out are not discounted.`}
           </p>
 
           <a href={bookHref} className="btn-primary mt-5 w-full">

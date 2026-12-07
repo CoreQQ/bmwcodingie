@@ -57,6 +57,8 @@ export const metadata: Metadata = {
     'ISTA Rheingold',
     'E-Sys coding',
     'Japan to EU BMW conversion',
+    'MINI coding Dublin',
+    'MINI Cooper CarPlay activation',
   ],
   alternates: { canonical: '/' },
   openGraph: {

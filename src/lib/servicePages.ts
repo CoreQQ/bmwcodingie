@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { seoDescription, seoTitle } from './seoText';
-import { CARPLAY_EXTRAS, CARPLAY_PRICE, JAPAN_DEALER_EXTRAS, JAPAN_EXTRAS, JAPAN_PRICE } from './priceText';
+import { CARPLAY_EXTRAS, CARPLAY_PRICE, ID6_WITH_JAPAN_TEXT, JAPAN_DEALER_EXTRAS, JAPAN_EXTRAS, JAPAN_PRICE, type ExtraPart } from './priceText';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bmwcoding.ie';
 
@@ -37,14 +37,17 @@ export type ServicePage = {
    *  word that finds the catalogue service ("carplay"), else the page's own
    *  service name is used. Generic pages leave it out. */
   quoteService?: string;
-  /** Extra charges, shown under the price on their own line (not discounted). */
-  extras?: string;
+  /** Extra charges, shown under the price on their own line; work in them is
+   *  shown with the offer price, parts and the call-out at their own price. */
+  extras?: ExtraPart[];
   /** What the customer gets, as a short checklist in the hero. */
   heroPoints?: string[];
   /** A link shown beside the price (e.g. owners' page → dealers' page). */
   priceLink?: { slug: string; label: string };
   /** Replaces the hero call to action with one WhatsApp button (dealers). */
   bulkCta?: { label: string; waMessage: string; note: string };
+  /** The make in the page's schema; BMW unless set (the MINI page). */
+  brand?: string;
 };
 
 // Reusable honest closing note shown on every page.
@@ -102,6 +105,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { q: 'Can I code my BMW myself with an app like BimmerCode?', a: 'For simple comfort settings an app can work, and plenty of owners use one. It cannot do the jobs that need activation codes or new software — Apple CarPlay, navigation maps, a Japan to EU conversion, an iDrive update — and a mistake in expert mode can leave a module needing recovery. That is the work people book us for.' },
     ],
     related: [
+      { slug: 'mini-cooper-coding-dublin', label: 'MINI Cooper coding' },
       { slug: 'apple-carplay-activation-dublin', label: 'Apple CarPlay activation' },
       { slug: 'bmw-diagnostics-dublin', label: 'BMW diagnostics with ISTA' },
       { slug: 'bmw-retrofits-dublin', label: 'BMW retrofits in Dublin' },
@@ -160,6 +164,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { q: 'Where can I get BMW CarPlay activation near me?', a: 'We come to you: home or work, anywhere in Dublin and the surrounding counties. Elsewhere in Ireland it can be activated remotely with a laptop and an ENET cable at your end.' },
     ],
     related: [
+      { slug: 'mini-cooper-coding-dublin', label: 'MINI Cooper coding' },
       { slug: 'bmw-android-auto-activation', label: 'BMW Android Auto activation' },
       { slug: 'bmw-fullscreen-carplay', label: 'fullscreen CarPlay' },
       { slug: 'bmw-id4-to-id6-upgrade', label: 'iDrive ID4 → ID6 update' },
@@ -373,7 +378,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'ETC mirror module handling common on JDM imports',
       'TCB and telematics considerations checked and addressed',
       'A full diagnostic scan to confirm the import is healthy',
-      'NBT Evo still on ID4/ID5: the ID6 update is +€100 (€350 together)',
+      `NBT Evo still on ID4/ID5: the ID6 update is ${ID6_WITH_JAPAN_TEXT}`,
       'iDrive 7 extras: apps (not BMW’s own) +€100 · CarPlay / Android Auto navigation in the instrument cluster from €80',
     ],
     modelsHeading: 'Imports and systems we handle',
@@ -387,7 +392,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { title: 'Send import details', body: 'Give us the model, year and VIN-derived build. We confirm what your JDM import needs and quote the conversion before starting.' },
       { title: 'Convert the car', body: 'We change the region, apply the FSC activation, load EU maps and address the import-specific modules around Dublin.' },
       { title: 'Verify and scan', body: 'We confirm navigation, radio and convenience features work, and run a diagnostic scan to check the car is clean.' },
-      { title: 'Pay on completion', body: 'Conversions are €250 on NBT Evo and €300 on MGU (everything convertible included) with CarPlay activation included on both — paid once the work is shown done. On NBT Evo cars still on ID4/ID5 the ID6 update is +€100.' },
+      { title: 'Pay on completion', body: 'Conversions are €250 on NBT Evo and €300 on MGU (everything convertible included) with CarPlay activation included on both — paid once the work is shown done. On NBT Evo cars still on ID4/ID5 the ID6 update is ' + ID6_WITH_JAPAN_TEXT + '.' },
     ],
     faqs: [
       { q: 'Can you code Japanese import BMWs for Ireland?', a: 'Yes. Japan to EU conversion is a regular job — region change, navigation FSC, European maps, ETC mirror handling and TCB checks. Send the details and we will tell you exactly what your car needs.' },
@@ -396,7 +401,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { q: 'How long does a conversion take?', a: 'Most conversions are completed in a single session, in person or remote, though map installation and FSC activation can add time depending on the system.' },
       { q: 'Can you change a BMW from Japanese to English?', a: 'Yes. The language change is part of the conversion: menus, instrument cluster messages and voice prompts move from Japanese to English (or another European language). On a Japanese-market car the English option is often missing from the settings altogether, which is why it has to be converted rather than just selected.' },
       { q: 'My Japanese import BMW radio only goes up to 90 MHz — can that be fixed?', a: 'Yes. Japan uses a different FM band, so an import only tunes 76–90 MHz and misses most Irish stations. The conversion sets the radio to the European band, with no band expander needed.' },
-      { q: 'How much does a Japan to EU conversion cost?', a: '€250 on NBT Evo (most 2016–2019 cars) and €300 on iDrive 7 (2020 onwards), with Apple CarPlay activation included in both. If an NBT Evo car is still on ID4/ID5 software, the ID6 update is €100 more.' },
+      { q: 'How much does a Japan to EU conversion cost?', a: '€250 on NBT Evo (most 2016–2019 cars) and €300 on iDrive 7 (2020 onwards), with Apple CarPlay activation included in both. If an NBT Evo car is still on ID4/ID5 software, the ID6 update is ' + ID6_WITH_JAPAN_TEXT + '.' },
     ],
     related: [
       { slug: 'bmw-map-updates-fsc-codes', label: 'BMW map updates and FSC codes' },
@@ -443,7 +448,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'Apple CarPlay activation included in the price on NBT Evo and iDrive 7',
       'ETC mirror module and other Japan-only equipment handled so they do not throw faults',
       'A diagnostic scan, so you know the car is clean before it goes on sale',
-      'NBT Evo cars still on ID4/ID5: the ID6 update is +€100 per car (€350 together)',
+      `NBT Evo cars still on ID4/ID5: the ID6 update is ${ID6_WITH_JAPAN_TEXT.replace(' (', ' per car (')}`,
       'One visit for the whole batch — the call-out is charged per visit, not per car',
       'An invoice for each car',
     ],
@@ -464,7 +469,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { q: 'Can you do several cars in one visit?', a: 'Yes. Send the VINs first so we know what each car needs, and we plan the day around the batch. The call-out is charged once for the visit, not for each car.' },
       { q: 'We sell cars regularly — is there a price for ongoing work?', a: 'Tell us roughly how many BMWs you bring in a month. The prices on this page are per car; for regular batches we agree the arrangement with you directly.' },
       { q: 'Can it be done before the car is registered?', a: 'Yes. The conversion is done on the car itself and does not depend on registration, VRT or NCT. Many dealers have it done as soon as the car lands, so it is photographed and advertised already converted.' },
-      { q: 'Do you convert other makes?', a: 'No — BMW only (F-Series and G-Series). That is why the conversion is complete rather than a language change alone.' },
+      { q: 'Do you convert other makes?', a: 'No — the conversion is for BMW (F-Series and G-Series), which is why it is complete rather than a language change alone. We also code MINI, so for a MINI import send the VIN and we will tell you what applies.' },
       { q: 'What if a car cannot be fully converted?', a: 'We tell you from the VIN before you book it in. On the newest systems some parts of the conversion are limited, and those cars are quoted individually.' },
     ],
     related: [
@@ -603,6 +608,7 @@ export const SERVICE_NAV: { slug: string; label: string }[] = [
   { slug: 'bmw-reverse-camera-retrofit', label: 'Reverse Camera Retrofit' },
   { slug: 'bmw-cruise-control-retrofit', label: 'Cruise Control Retrofit' },
   { slug: 'bmw-hidden-features', label: 'Hidden Features Coding' },
+  { slug: 'mini-cooper-coding-dublin', label: 'MINI Cooper Coding' },
   { slug: 'japan-import-bmw-conversion-ireland', label: 'Japan Import Conversion' },
   { slug: 'japanese-import-bmw-conversion-for-dealers', label: 'Japan Imports · For Dealers' },
   { slug: 'bmw-map-updates-fsc-codes', label: 'Map Updates & FSC Codes' },

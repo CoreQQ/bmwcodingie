@@ -36,10 +36,10 @@
     "title1": "Kodowanie BMW w Irlandii",
     "title2": "CarPlay, iDrive i Japan → EU",
     "servicesLine": "Apple CarPlay · Japan → EU · iDrive · Diagnostyka · Retrofity",
-    "lead": "Profesjonalne kodowanie i retrofity BMW w Dublinie i całej Irlandii. Dojazd do klienta i kodowanie zdalne.",
+    "lead": "Profesjonalne kodowanie i retrofity BMW i MINI w Dublinie i całej Irlandii. Dojazd do klienta i kodowanie zdalne.",
     "ctaCheck": "Sprawdź swoje BMW",
     "ctaWhatsapp": "Napisz na WhatsApp",
-    "benefit1": "Specjalista BMW",
+    "benefit1": "Specjalista BMW i MINI",
     "benefit2": "Dojazd do klienta",
     "benefit3": "Kodowanie zdalne",
     "benefit4": "Rozwiązania na poziomie OEM",
@@ -154,7 +154,9 @@
     "a10": "Jeśli jesteś w Dublinie, Kildare, Wicklow lub Meath — tak: działamy mobilnie i przyjeżdżamy pod dom lub do pracy. W pozostałej części Irlandii większość kodowania robimy zdalnie: podłączasz laptop do auta kablem ENET, a resztą zajmujemy się my.",
     "q11": "Czy mogę zakodować BMW samodzielnie aplikacją?",
     "a11": "Aplikacje takie jak BimmerCode radzą sobie z prostymi ustawieniami komfortu i wielu właścicieli z nich korzysta. Nie wykonają jednak prac wymagających kodów aktywacyjnych lub nowego oprogramowania: Apple CarPlay, map nawigacji, konwersji auta z Japonii, aktualizacji iDrive. Po to zwykle umawia się specjalistę.",
-    "xmasNote": "Oferta świąteczna do 6 stycznia: −{pct}% na robociznę — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. Opłata za dojazd bez rabatu."
+    "xmasNote": "Oferta świąteczna do 6 stycznia: −{pct}% na robociznę — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. Antena Wi-Fi (€30) i dojazd bez rabatu.",
+    "q12": "Czy kodujecie MINI Cooper?",
+    "a12": "Tak. MINI Cooper serii F (od 2014 roku: F54 Clubman, F55/F56 Hatch, F57 Convertible, F60 Countryman) ma tę samą elektronikę co BMW, więc kodujemy go tymi samymi narzędziami: aktywacja Apple CarPlay tam, gdzie obsługuje ją radio, ukryte funkcje, diagnostyka i aktualizacja ID4/ID5 → ID6 (€400–€500, dokładną cenę potwierdzamy na podstawie VIN)."
   },
   "Contact": {
     "eyebrow": "07 / Rezerwacja",
@@ -229,7 +231,7 @@
     "remoteNotForService": "Ta usługa wymaga obecności auta — wybierz jedną z dwóch pozostałych opcji."
   },
   "Footer": {
-    "pitch": "Niezależne kodowanie, diagnostyka i retrofity BMW na terenie Dublina i całej Irlandii — na miejscu lub zdalnie przez ENET.",
+    "pitch": "Niezależne kodowanie, diagnostyka i retrofity BMW i MINI na terenie Dublina i całej Irlandii — na miejscu lub zdalnie przez ENET.",
     "contactHeading": "Kontakt",
     "hoursHeading": "Godziny otwarcia",
     "navigateHeading": "Nawigacja",
@@ -243,7 +245,7 @@
     "navBook": "Rezerwacja",
     "whatsappLine": "WhatsApp {number}",
     "copyright": "© {year} BMW Coding IE · Dublin, Irlandia",
-    "trademark": "Brak powiązania z BMW AG i brak jego poparcia. BMW jest znakiem towarowym należącym do jego właściciela."
+    "trademark": "Brak powiązania z BMW AG i brak jego poparcia. BMW i MINI są znakami towarowymi ich właściciela."
   },
   "ChatWidget": {
     "greeting": "Witaj! Jestem asystentem BMW Coding IE. Zapytaj mnie o nasze usługi, ceny lub o to, czy Twój samochód można zakodować — z przyjemnością pomogę.",
@@ -308,7 +310,7 @@
   },
   "HomeMetadata": {
     "title": "Kodowanie BMW Dublin — diagnostyka i retrofity",
-    "description": "Kodowanie BMW Dublin — diagnostyka ISTA, kodowanie i retrofity, na miejscu lub zdalnie przez ENET. CarPlay, Android Auto, oświetlenie ambientowe, tempomat, konwersje Japonia→UE. Seria F i G."
+    "description": "Kodowanie BMW i MINI Dublin — diagnostyka ISTA, kodowanie i retrofity, na miejscu lub zdalnie przez ENET. CarPlay, Android Auto, oświetlenie ambientowe, tempomat, konwersje Japonia→UE. Seria F i G."
   },
   "Reviews": {
     "eyebrow": "Opinie",
@@ -358,7 +360,7 @@
   },
   "Christmas": {
     "title": "Oferta świąteczna: 10% taniej na wszystkie prace",
-    "body": "Do 6 stycznia: CarPlay, kodowanie, konwersje aut z Japonii na EU, retrofity i diagnostyka. Ceny na stronie już uwzględniają rabat; opłata za dojazd bez rabatu.",
+    "body": "Do 6 stycznia: CarPlay, kodowanie, konwersje aut z Japonii na EU, retrofity i diagnostyka. Ceny na stronie już uwzględniają rabat; antena Wi-Fi (€30) i dojazd bez rabatu.",
     "cta": "Zobacz ceny"
   },
   "BlackFriday": {
@@ -501,9 +503,9 @@
   },
   "Why": {
     "eyebrow": "Dlaczego BMWCODINGIE",
-    "heading": "Tylko BMW, porządnie",
-    "p1Title": "Specjalista BMW",
-    "p1Body": "Tylko BMW, codziennie — kodowanie, retrofity i diagnostyka serii F i G.",
+    "heading": "Tylko BMW i MINI, porządnie",
+    "p1Title": "Specjalista BMW i MINI",
+    "p1Body": "Tylko BMW i MINI, codziennie — kodowanie, retrofity i diagnostyka BMW serii F i G oraz MINI serii F.",
     "p2Title": "Narzędzia dealerskie",
     "p2Body": "ISTA, E-Sys i oryginalne oprogramowanie BMW, a nie tani adapter OBD.",
     "p3Title": "Sprawdzone przed rezerwacją",

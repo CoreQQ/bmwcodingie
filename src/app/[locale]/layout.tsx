@@ -161,7 +161,12 @@ export default async function LocaleLayout({
         name: 'BMW Coding',
         alternateName: ['BMW Coding IE', 'BMW Coding Dublin'],
         description:
-          'Independent BMW coding, diagnostics and retrofit specialist — mobile around Dublin and surrounding counties, or remotely anywhere in Ireland over ENET.',
+          'Independent BMW and MINI coding, diagnostics and retrofit specialist — mobile around Dublin and surrounding counties, or remotely anywhere in Ireland over ENET.',
+        // The makes we work on (owner, 7 Dec 2026: MINI Cooper too).
+        brand: [
+          { '@type': 'Brand', name: 'BMW' },
+          { '@type': 'Brand', name: 'MINI' },
+        ],
         slogan: 'Dealer-level BMW coding, diagnostics and retrofits — Dublin and across Ireland',
         url: SITE_URL,
         telephone: settings.phone,
