@@ -174,7 +174,7 @@ function buildLocationPage(f: LocationFacts): ServicePage {
     models: [
       'F-Series: F20, F30, F31, F32, F36, F10, F80, F82 and related chassis',
       'G-Series: G20, G30, G31, G01, G05 and other current platforms',
-      'Head units: NBT (iDrive 4), NBT Evo (iDrive 5/6) and MGU (iDrive 7/8) — CarPlay needs NBT Evo or newer',
+      'Head units: NBT (iDrive 4), NBT Evo (iDrive 5/6) and MGU (iDrive 7/8) — CarPlay on NBT Evo or newer, wired CarPlay + Android Auto on NBT (€200)',
       'Tooling: ISTA / Rheingold, E-Sys with PSdZData and ENET / OBD',
     ],
     process: f.inPerson

@@ -1,5 +1,5 @@
 import type { ServicePage } from './servicePages';
-import { CARPLAY_EXTRAS, CARPLAY_PRICE, ID6_WITH_JAPAN_TEXT } from './priceText';
+import { CARPLAY_EXTRAS, CARPLAY_PRICE, ID6_WITH_JAPAN_TEXT, NBT_WIRED_TEXT } from './priceText';
 
 // Service landings from the owner's SEO brief (section 13) that had no page
 // yet. Each targets its own search intent — no city-swapped duplicates.
@@ -19,10 +19,11 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
     heroSub:
       'Cork, Galway, Limerick, Waterford or a farm in Donegal — if your BMW has the right head unit, CarPlay can usually be activated remotely. You plug a laptop into the car, we do the rest over the connection.',
     price: { amount: CARPLAY_PRICE.nbt, text: `From €${CARPLAY_PRICE.nbt} (NBT Evo) · €${CARPLAY_PRICE.mgu} on iDrive 7 (MGU)` },
+    fixedPrice: NBT_WIRED_TEXT,
     extras: CARPLAY_EXTRAS,
     intro: [
       'You do not need to be near Dublin to get CarPlay on a BMW. CarPlay activation is software work, so on most NBT Evo and iDrive 7 cars it can be done remotely: you connect a Windows laptop to the OBD port with an ENET cable (around €15 online), open a screen-share, and we activate, test and hand back the car in one session.',
-      'Before anything is booked we check your VIN. BMWs from 2016 onwards — NBT Evo (roughly 2016–2019) or iDrive 7 (2020 onwards) — have good chances. On BMWs built before 2016 CarPlay cannot be activated, and we tell you that straight away instead of selling you something that will not work.',
+      'Before anything is booked we check your VIN. BMWs from 2016 onwards — NBT Evo (roughly 2016–2019) or iDrive 7 (2020 onwards) — have good chances. Before 2016 it depends on the unit: the NBT (iDrive 4) gets wired CarPlay and Android Auto by coding for €200 — remotely too — while older CIC and EntryNav units cannot have CarPlay, and we tell you that straight away instead of selling you something that will not work.',
       'Around Dublin, Kildare, Wicklow and Meath we can also come to the car — handy if you would rather not set up a laptop.',
     ],
     includedHeading: 'What you get',
@@ -38,7 +39,7 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
       'NBT Evo (iDrive 5/6, roughly 2016–2019) — €150; on ID4 software the ID6 update comes first (€300, CarPlay activation included)',
       'MGU / iDrive 7 (G-series, roughly 2020 onwards) — €220',
       'iDrive 8 / 8.5 — depends on software version; priced per car after VIN check',
-      'BMWs built before 2016 (CIC / NBT) — CarPlay cannot be activated',
+      'NBT / iDrive 4 (roughly 2013–2016) — wired CarPlay + Android Auto, €200 · CIC and EntryNav — no CarPlay',
     ],
     process: [
       { title: 'Send your VIN', body: 'All 17 characters — it is on your logbook and at the bottom of the windscreen. We tell you which head unit you have and whether CarPlay will work.' },
@@ -49,7 +50,7 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
     faqs: [
       { q: 'Can CarPlay really be activated remotely?', a: 'On most NBT Evo and iDrive 7 cars, yes. You connect a Windows laptop to the car with an ENET cable and we work over a screen-share. If your car needs anything physical, we tell you before booking.' },
       { q: 'What do I need for a remote session?', a: 'A Windows laptop with a stable internet connection, an ENET (Ethernet-to-OBD) cable, and the car parked with a battery charger or the engine able to keep the voltage up. We send a short checklist beforehand.' },
-      { q: 'My BMW is from 2015 — will CarPlay work?', a: 'No — CarPlay cannot be activated on BMWs built before 2016. Hidden features, Video in Motion, maps and diagnostics still apply. From 2016 on, your VIN tells us whether your car can have it.' },
+      { q: 'My BMW is from 2015 — will CarPlay work?', a: 'If it has the NBT unit (iDrive 4), yes — wired CarPlay and Android Auto together for €200, done by coding. Older CIC and EntryNav units cannot have CarPlay, but hidden features, Video in Motion, maps and diagnostics still apply. Your VIN tells us which unit you have.' },
       { q: 'Is there a yearly fee?', a: 'No. It is a one-off activation with no subscription.' },
       { q: 'Can BMW add Apple CarPlay to my car?', a: 'A BMW dealer can sell it on some cars; an independent activation does the same thing in the car’s own iDrive for a one-off price — €150 on NBT Evo, €220 on iDrive 7, with no subscription. It works on most BMWs built from 2016; earlier cars cannot have it activated.' },
       { q: 'Is a CarPlay upgrade the same as a CarPlay retrofit box?', a: 'No. A retrofit box is extra hardware fitted behind the dash for cars that cannot run CarPlay natively. Activation switches on the CarPlay that the NBT Evo or iDrive 7 system already supports — nothing is added to the car, and it looks and works as if it came from the factory.' },
@@ -253,7 +254,7 @@ export const UPGRADE_LANDINGS: Record<string, ServicePage> = {
     modelsHeading: 'By system',
     models: [
       'CIC (roughly 2008–2013): maps and coding; CarPlay needs a different head unit',
-      'NBT / iDrive 4 (roughly 2013–2016): maps and coding; CarPlay cannot be activated before 2016',
+      'NBT / iDrive 4 (roughly 2013–2016): maps, coding, and wired CarPlay + Android Auto (€200)',
       'NBT Evo / iDrive 5–6 (roughly 2016–2019): ID6 update, CarPlay, fullscreen, maps',
       'MGU / iDrive 7 (roughly 2020 onwards): CarPlay, Android Auto, maps, coding',
       'iDrive 8 / 8.5: checked per car — software version decides',

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { seoDescription, seoTitle } from './seoText';
-import { CARPLAY_EXTRAS, CARPLAY_PRICE, ID6_WITH_JAPAN_TEXT, JAPAN_DEALER_EXTRAS, JAPAN_EXTRAS, JAPAN_PRICE, type ExtraPart } from './priceText';
+import { CARPLAY_EXTRAS, CARPLAY_PRICE, ID6_WITH_JAPAN_TEXT, JAPAN_DEALER_EXTRAS, JAPAN_EXTRAS, JAPAN_PRICE, NBT_WIRED_TEXT, type ExtraPart } from './priceText';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bmwcoding.ie';
 
@@ -48,6 +48,9 @@ export type ServicePage = {
   bulkCta?: { label: string; waMessage: string; note: string };
   /** The make in the page's schema; BMW unless set (the MINI page). */
   brand?: string;
+  /** A second price line under the price, shown as written — a fixed price
+   *  that offers never discount (the older NBT's wired CarPlay). */
+  fixedPrice?: string;
 };
 
 // Reusable honest closing note shown on every page.
@@ -85,7 +88,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     models: [
       'F-Series: F20, F21, F30, F31, F32, F36, F10, F11, F80, F82 and related chassis',
       'G-Series: G20, G30, G31, G01, G05 and other current platforms',
-      'Head units: NBT (iDrive 4), NBT Evo (iDrive 5/6) and MGU (iDrive 7/8) — CarPlay needs NBT Evo or newer',
+      'Head units: NBT (iDrive 4), NBT Evo (iDrive 5/6) and MGU (iDrive 7/8) — CarPlay on NBT Evo or newer, wired CarPlay + Android Auto on NBT (€200)',
       'Tooling: ISTA / Rheingold, E-Sys with PSdZData, BimmerCode and ENET / OBD',
     ],
     process: [
@@ -117,6 +120,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
   'apple-carplay-activation-dublin': {
     slug: 'apple-carplay-activation-dublin',
     price: { amount: CARPLAY_PRICE.nbt, text: `€${CARPLAY_PRICE.nbt} on NBT Evo · €${CARPLAY_PRICE.mgu} on iDrive 7 (MGU) · one-off, no subscription` },
+    fixedPrice: NBT_WIRED_TEXT,
     extras: CARPLAY_EXTRAS,
     quoteService: 'carplay',
     galleryMatch: ['carplay'],
@@ -145,7 +149,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     models: [
       'NBT Evo (ID5/ID6) — wired and wireless CarPlay on most builds',
       'MGU (iDrive 7/8) — wireless CarPlay; Android Auto on supported builds',
-      'NBT (iDrive 4, non-Evo) and CIC — no native CarPlay by coding; it needs a different head unit, so we tell you before you book',
+      'NBT (iDrive 4, roughly 2013–2016) — wired CarPlay and Android Auto together by coding, €200 (a fixed price, not part of offers); CIC and EntryNav — no CarPlay, and we tell you before you book',
       'Common platforms: F30, F31, F32, F36, F10, G20, G30, G01, G05 and related',
     ],
     process: [
@@ -159,8 +163,8 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { q: 'Is wireless CarPlay included?', a: 'On supported NBT Evo and MGU head units, wireless CarPlay is included. Some older systems support wired CarPlay only — we confirm this before booking.' },
       { q: 'Is there a subscription after activation?', a: 'No. We enable full CarPlay through coding, so there is no trial limit and no annual fee once it is activated.' },
       { q: 'Can you also activate Android Auto?', a: 'Yes — €200 on iDrive 7 (MGU), and now natively on NBT Evo with ID6: €150 for Android Auto on its own (without CarPlay activation and antenna), or €250 together with the CarPlay activation it runs on. Ask us with your build and we will confirm before booking.' },
-      { q: 'Can Apple CarPlay be added to a BMW that did not come with it?', a: 'On most BMWs built from 2016 with the NBT Evo or iDrive 7 system, yes — CarPlay is activated in the car’s own iDrive, with no box or screen swap. It is an upgrade in software, not a hardware retrofit: the car already has what it needs. Cars built before 2016 cannot have it activated. Send your VIN and we tell you which case yours is.' },
-      { q: 'How much does BMW Apple CarPlay cost in Ireland?', a: '€150 on NBT Evo (most 2016–2019 cars) and €220 on iDrive 7 (2020 onwards) — a one-off activation, no subscription. If your car needs the Wi-Fi antenna for wireless CarPlay it is €30 fitted. The call-out around Dublin is €20.' },
+      { q: 'Can Apple CarPlay be added to a BMW that did not come with it?', a: 'On most BMWs built from 2016 with the NBT Evo or iDrive 7 system, yes — CarPlay is activated in the car’s own iDrive, with no box or screen swap. It is an upgrade in software, not a hardware retrofit: the car already has what it needs. Before 2016, the NBT unit (iDrive 4) can have wired CarPlay and Android Auto by coding for €200; older CIC and EntryNav units cannot. Send your VIN and we tell you which case yours is.' },
+      { q: 'How much does BMW Apple CarPlay cost in Ireland?', a: '€150 on NBT Evo (most 2016–2019 cars) and €220 on iDrive 7 (2020 onwards) — a one-off activation, no subscription. If your car needs the Wi-Fi antenna for wireless CarPlay it is €30 fitted. On the older NBT (iDrive 4, roughly 2013–2016) wired CarPlay and Android Auto together are €200. The call-out around Dublin is €20.' },
       { q: 'Where can I get BMW CarPlay activation near me?', a: 'We come to you: home or work, anywhere in Dublin and the surrounding counties. Elsewhere in Ireland it can be activated remotely with a laptop and an ENET cable at your end.' },
     ],
     related: [
@@ -176,6 +180,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
 
   'bmw-android-auto-activation': {
     slug: 'bmw-android-auto-activation',
+    fixedPrice: NBT_WIRED_TEXT,
     quoteService: 'android auto',
     // NBT Evo ID6 (owner, 10 Nov 2026): €150 for Android Auto alone, €250
     // together with the CarPlay activation and the antenna.
@@ -457,7 +462,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       'F-Series and G-Series BMWs with NBT Evo (roughly 2016–2019) — €250 per car',
       'iDrive 7 / MGU cars (roughly 2020 onwards) — €300 per car, everything convertible included',
       'iDrive 8 and newer — priced per car once we see the VIN',
-      'Not E-Series, and CarPlay cannot be activated on cars built before 2016',
+      'Not E-Series. NBT cars (roughly 2013–2016) get wired CarPlay and Android Auto only (€200); CIC cars no CarPlay',
     ],
     process: [
       { title: 'Send the VINs', body: 'One message with the full 17-character VIN of each car. We tell you which system each one has, what can be converted and the price per car.' },

@@ -397,6 +397,12 @@ Tariffs set 7 Dec 2026: ID4/ID5 → ID6 €300 alone (CarPlay included), **+€1
 with the Japan → EU conversion (€400 together; was €350)**; **MINI ID4/ID5 → ID6
 €400–€500** (`mini-id6`, "from €400", confirmed from the VIN).
 
+**NBT (iDrive 4, ≈2013–2016), owner 7 Dec 2026:** wired CarPlay + Android Auto
+together, **€200, by coding** (remote OK), a FIXED price — `noDiscount` item
+`nbt-wired`, new calculator head unit `nbt`, shown on the CarPlay/Android Auto
+pages as a plain line under the price (`fixedPrice`). CIC / EntryNav: still no
+CarPlay. "No CarPlay before 2016" is gone everywhere (pages, blog, bot).
+
 **MINI (7 Dec 2026):** we code F-series MINI too. Page
 `/mini-cooper-coding-dublin` (EXTRA_LANDINGS, schema brand MINI, in the
 sitemap and footer); MINI in the home lead/why/footer, FAQ q12 (6 languages),

@@ -21,6 +21,7 @@ import { BF, BF_ON, BF_SOON, NOV11, NOV11_ON, NOV11_SOON, XMAS, XMAS_ON } from '
 type Unit = Exclude<HeadUnit, 'unknown'>;
 
 const SECTIONS: { unit: Unit; title: string }[] = [
+  { unit: 'nbt', title: 'NBT · iDrive 4 (≈2013–2016)' },
   { unit: 'nbt-evo', title: 'NBT Evo · iDrive 5/6 (≈2016–2019)' },
   { unit: 'mgu', title: 'MGU · iDrive 7 (≈2020+)' },
   { unit: 'mgu-id85', title: 'iDrive 8.5 — the site shows these as “from”; you agree the price' },
@@ -41,6 +42,7 @@ function inclusions(item: PriceItem, unit: Unit): string[] {
   if (item.id === 'remote-start') out.push('from the key · app from €300');
   if (item.id === 'apps') out.push('not BMW’s own');
   if (item.id === 'mini-id6') out.push('up to €500 — you confirm from the VIN');
+  if (item.noDiscount) out.push('coding · fixed price, never discounted');
   return out;
 }
 
@@ -95,7 +97,7 @@ export function priceListText(): string {
   lines.push(
     `• Minimum job — <b>${eur(MIN_JOB)}</b> per visit or remote session (small settings combine up to it)`,
     `• Call-out — ${eur(CALL_OUT.base)} around Dublin, then €${CALL_OUT.perKm.toFixed(2)}/km from west Dublin · remote: none`,
-    '• Not offered: E-series · headlight faults (TMS coding is fine) · CarPlay on cars before 2016',
+    '• Not offered: E-series · headlight faults (TMS coding is fine) · CarPlay on CIC / EntryNav units (NBT: wired only, €200)',
   );
 
   const offers = offerLines();

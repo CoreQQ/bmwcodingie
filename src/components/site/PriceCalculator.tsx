@@ -8,6 +8,7 @@ import {
   HEAD_UNITS,
   isFromUnit,
   MIN_JOB,
+  OFFER_RULE,
   PRICE_ITEMS,
   antennaInAndroidAuto,
   comboPrice,
@@ -71,6 +72,8 @@ export function PriceCalculator({ contactHref = '/#contact' }: { contactHref?: s
       const small = item.small?.[priceUnit];
       lines.push({ label: combo ? `${item.label} (${combo.with})` : small ? `${item.label} (${small})` : item.label, amount });
       total += amount;
+      // A fixed price (the NBT wired CarPlay) is kept out of any offer, like a part.
+      if (item.noDiscount) parts += amount;
       if (item.from || item.fromOn?.includes(priceUnit) || combo?.from) anyFrom = true;
     }
     for (const a of ADD_ONS) {
@@ -300,7 +303,7 @@ export function PriceCalculator({ contactHref = '/#contact' }: { contactHref?: s
             An estimate, not a quote. The exact price is confirmed from your model, year and VIN
             before anything is booked — and you pay on completion, once you have seen it working.
             {unit === 'unknown' && ' Prices shown assume NBT Evo; MGU differs on some items.'}
-            {OFFER_ON && (parts > 0 || mobile) && ` The −${OFFER.pct}% is on the work: the Wi-Fi antenna and the call-out are not discounted.`}
+            {OFFER_ON && (parts > 0 || mobile) && ` The −${OFFER.pct}% is ${OFFER_RULE}.`}
           </p>
 
           <a href={bookHref} className="btn-primary mt-5 w-full">

@@ -66,7 +66,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "What coding cannot do",
         paragraphs: [
           "Coding cannot create hardware. Heated seats need the heating elements, a reversing camera needs a camera, adaptive cruise needs the radar. Where the parts are missing the job becomes a retrofit, with parts and fitting.",
-          "It also cannot get around the car’s generation. Apple CarPlay cannot be activated on BMWs built before 2016, because the head unit does not support it. An honest specialist tells you this from the VIN before you book, not when the car is already connected.",
+          "It also cannot get around the car’s generation. Apple CarPlay cannot be activated on the older CIC and EntryNav head units, and on the 2013–2016 NBT it can only be wired. An honest specialist tells you this from the VIN before you book, not when the car is already connected.",
         ],
       },
       {
@@ -599,7 +599,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Cars that cannot be updated',
         paragraphs: [
-          'NBT (non-Evo), CIC and EntryNav units are different hardware. They can still have hidden features, navigation maps and diagnostics done, but ID6 and native CarPlay are not available without a head unit change — which is a much bigger job and not always worth it. We would rather say that clearly than book work that will not deliver.',
+          'NBT (non-Evo), CIC and EntryNav units are different hardware. They can still have hidden features, navigation maps and diagnostics done, but ID6 is not available without a head unit change — which is a much bigger job and not always worth it. The NBT does get wired CarPlay and Android Auto by coding (€200); CIC and EntryNav get no CarPlay. We would rather say that clearly than book work that will not deliver.',
         ],
       },
     ],
@@ -720,7 +720,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: '2026-10-15',
     readMinutes: 5,
     intro: [
-      'Short version: BMWs built from 2016 with iDrive 6 (NBT Evo) or anything newer can almost always have Apple CarPlay. On BMWs built before 2016 it cannot be activated. From 2016 the head unit decides, and two 2016 cars can have different ones — here is how to tell what you have in under a minute.',
+      'Short version: BMWs built from 2016 with iDrive 6 (NBT Evo) or anything newer can almost always have Apple CarPlay. Before 2016 only the NBT (iDrive 4) can have it, wired, for €200; CIC cars cannot. From 2016 the head unit decides, and two 2016 cars can have different ones — here is how to tell what you have in under a minute.',
     ],
     sections: [
       {
@@ -732,7 +732,7 @@ export const BLOG_POSTS: BlogPost[] = [
           '2020 and newer (iDrive 7 / 8, the wide curved-style display): CarPlay is supported, often fitted from the factory. If it is missing or a trial expired, it can be activated — €220 on iDrive 7, iDrive 8 priced per car.',
           '2016–2019 with the tile home screen (iDrive 6 / NBT Evo): supported. Many cars shipped with it locked or on a subscription; activation by coding is €150, permanent, wireless on most ID6 builds.',
           '2016–2017 with a list-style menu on a newer car: possibly NBT Evo running old ID4/ID5 software — the update to ID6 (€300, CarPlay activation included) usually makes CarPlay possible.',
-          'Built before 2016 (NBT with the iDrive 4/5 look, or CIC): CarPlay cannot be activated. Hidden features, navigation and diagnostics still apply.',
+          'Built before 2016: with the NBT (iDrive 4), wired CarPlay and Android Auto can be coded for €200; with CIC or EntryNav CarPlay cannot be activated. Hidden features, navigation and diagnostics still apply.',
         ],
       },
       {

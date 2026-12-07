@@ -56,7 +56,7 @@ export function promoTexts(whatsapp: string): PromoText[] {
         `• I come to you: home or work (${callOut}). Remote activation anywhere in Ireland.`,
         '• Your car is checked from its VIN first, free. You pay only when you have seen it working.',
         '• Fullscreen CarPlay, Video in Motion and other coding can be done in the same visit.',
-        '• F-Series and G-Series. Not possible on BMWs built before 2016.',
+        '• F-Series and G-Series. 2013–2016 cars with NBT: wired CarPlay + Android Auto, €200.',
       ], [`Send your VIN: ${contact}`, `Or check your car here: ${link('/apple-carplay-activation-dublin', 'marketplace', 'carplay')}`]),
     },
     {
