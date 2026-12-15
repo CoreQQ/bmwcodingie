@@ -86,6 +86,20 @@ unknown columns and retries; other readers fall back to defaults.
   `/wa +353… text` · `/wa off all` / `/wa on all` (old `/ai on|off` maps here).
   **Swipe-reply** to a WhatsApp mirror or 🚨 alert in the group sends the text to
   that customer (only within 24h of their last message; only TG_OWNER_ID's replies).
+- **Quick booking (15 Dec 2026, owner: "not everyone books a slot, too many
+  buttons"):** swipe ANY message about a customer (WhatsApp mirror, enquiry /
+  price-request card, follow-up card) and type `запиши сб 16` (also `запиши
+  завтра 19:30`, `запиши 20.12 14`, `/b sat 4pm`, `бронь вс 12`; a number in
+  the text works without a swipe: `/b +353… пт 18`). Checked BEFORE the
+  swipe-reply, so it never reaches the customer. The customer's newest open
+  enquiry becomes a confirmed booking (their other open enquiries → won); a
+  job already in the diary is moved; nobody on file → a new booking named from
+  the WhatsApp chat. Card: ✅ Send them the confirmation (WhatsApp API, else a
+  link with the text typed in) · 🕓 Another time · ↩️ Undo (state in
+  `app_config qb_undo:<id>`). The day-before reminder goes out by itself.
+  Words: `lib/quickBook.ts` (bare hours 1–8 = afternoon/evening); database:
+  `lib/quickBookFlow.ts`. Enquiry cards and /quotes also have 📅 Book a time
+  (day → free window, as a new message; `bkin:` → `bkmvd:` → `bkmvt:`).
 - `/reply [key]` — canned replies + ⭐ review request (`/review Name Service` still works).
 - `/invoice` — PDF wizard (`/cancel`; a draft idle for 30 min expires).
 - `/prices` — every coding price in one message, by system, with the
