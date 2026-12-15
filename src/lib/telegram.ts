@@ -460,6 +460,8 @@ export function enquiryKeyboard(e: EnquiryState): InlineKeyboard {
     if (needsFirstMessage(e.source)) row.push({ text: '✍️ Write the reply', callback_data: `draft:${e.id}` });
     rows.push(row);
   }
+  // Agreed a time with them? Into the diary — or swipe this card: "запиши сб 16".
+  rows.push([{ text: '📅 Book a time', callback_data: `bkin:${e.id}` }]);
   // The current state carries a dot; any of the three can be tapped to change it.
   const state = e.status === 'won' ? 'w' : e.status === 'lost' ? 'l' : e.handled ? 'a' : '';
   const mark = (key: string, label: string) => `${state === key ? '● ' : ''}${label}`;

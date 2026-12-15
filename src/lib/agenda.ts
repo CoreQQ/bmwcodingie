@@ -433,6 +433,8 @@ export function buildLeadCard(b: AgendaLead, from: 'agenda' | 'quotes' = 'agenda
     if (!/whatsapp ai/i.test(b.source ?? '')) more.push({ text: '✍️ Write the reply', callback_data: `draft:${b.id}` });
     buttons.push(more);
   }
+  // Agreed a time with them: into the diary (or swipe their message: "запиши сб 16").
+  buttons.push([{ text: '📅 Book a time', callback_data: `bkin:${b.id}` }]);
   if (from === 'quotes') {
     if (!b.handled) buttons.push([{ text: '✅ Answered — sent a price', callback_data: `leaddone:${b.id}:q` }]);
     buttons.push([

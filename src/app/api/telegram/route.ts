@@ -4,6 +4,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import {
   answerCallback,
+  confirmReply,
+  formatSlot,
   buildBookingsDay,
   buildBookingsMenu,
   editBookingMessage,
@@ -56,6 +58,8 @@ import { announceDeployOnce } from '@/lib/deployPing';
 import { bizChatLink, normalizePhone } from '@/lib/phone';
 import { followUpMode, sendAskedFollowUp, setFollowUpMode, skipFollowUp } from '@/lib/followUp';
 import { aiCostReport } from '@/lib/aiUsage';
+import { bookingCommandArgs } from '@/lib/quickBook';
+import { quickBook, sendBookedCard, undoKey, dublinToday, type UndoState } from '@/lib/quickBookFlow';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.bmwcoding.ie';
 
@@ -441,9 +445,22 @@ async function finishMove(
   edit?: { chatId: number | string; messageId: number },
 ): Promise<void> {
   const [{ data: bRow }, { data: sameDay }] = await Promise.all([
-    sb.from('bookings').select('name, public_token').eq('id', id).single(),
+    sb.from('bookings').select('name, public_token, slot_date, status, contact').eq('id', id).single(),
     sb.from('bookings').select('id, name, slot_time').eq('slot_date', date).eq('status', 'confirmed'),
   ]);
+  // An enquiry with no time yet ("📅 Book a time" on its card): this books it.
+  if (!bRow?.slot_date) {
+    const undo: UndoState = { mode: 'booked', slot_date: null, slot_time: null, status: String(bRow?.status ?? 'pending'), others: [] };
+    await sb.from('bookings').update({ slot_date: date, slot_time: slotTime, status: 'confirmed', handled: true }).eq('id', id);
+    await sb.from('app_config').upsert({ key: undoKey(id), value: JSON.stringify(undo) });
+    if (bRow?.contact) await markContactHandled(sb, String(bRow.contact)).catch(() => 0);
+    const [rowsB, freeB] = await Promise.all([upcomingBookings(sb), freeWindowsFor(sb, date)]);
+    const dayB = buildBookingsDay(date, rowsB, freeB);
+    if (edit) await editMessage(edit.chatId, edit.messageId, dayB.text, dayB.keyboard);
+    else await sendOwnerMessage(dayB.text, dayB.keyboard);
+    await sendBookedCard(sb, id, 'booked');
+    return;
+  }
   await sb.from('bookings').update({ slot_date: date, slot_time: slotTime }).eq('id', id);
   const clash = ((sameDay ?? []) as { id: number; name: string; slot_time: string }[]).filter(
     (b) => b.id !== id && b.slot_time && windowsOverlap(b.slot_time, slotTime),
@@ -539,8 +556,18 @@ export async function POST(req: Request) {
       return ok();
     }
 
-    // A reply (swipe left) to a WhatsApp message goes to that customer.
     const replied = msg.reply_to_message?.text || msg.reply_to_message?.caption || '';
+    // "запиши сб 16" on a customer's message puts them in the diary (owner,
+    // 15 Dec 2026). Checked before the swipe-reply below, so it can never be
+    // sent to the customer by mistake.
+    const bookArgs = bookingCommandArgs(text);
+    if (bookArgs !== null) {
+      if (OWNER_USER_ID && String(msg.from?.id) !== String(OWNER_USER_ID)) return ok();
+      await quickBook(sb, replied, bookArgs);
+      return ok();
+    }
+
+    // A reply (swipe left) to a WhatsApp message goes to that customer.
     if (replied && !text.startsWith('/')) {
       if (!OWNER_USER_ID || String(msg.from?.id) === String(OWNER_USER_ID)) {
         if (await trySwipeReply(sb, replied, text)) return ok();
@@ -730,7 +757,7 @@ export async function POST(req: Request) {
       return ok();
     }
     if (/^\/tools(@\w+)?\b/.test(text)) {
-      await sendOwnerWithMarkup('🧰 <b>Tools</b> — tap one.\nBan someone: <code>/ban C-007 reason</code> · <code>/unban C-007</code>\nSplit the group into topics: /topics', TOOLS_KEYBOARD);
+      await sendOwnerWithMarkup('🧰 <b>Tools</b> — tap one.\nBook anyone: swipe their message → <code>запиши сб 16</code>\nBan someone: <code>/ban C-007 reason</code> · <code>/unban C-007</code>\nSplit the group into topics: /topics', TOOLS_KEYBOARD);
       return ok();
     }
     if (/^\/wa(@\w+)?\b/.test(text)) {
@@ -1616,6 +1643,111 @@ export async function POST(req: Request) {
     return ok();
   }
 
+  // ✅ Send the customer their confirmation from the "In the diary" card.
+  const qbs = /^qbs:(\d+)$/.exec(cq.data);
+  if (qbs) {
+    const id = Number(qbs[1]);
+    const { data } = await sb
+      .from('bookings')
+      .select('name, contact, slot_date, slot_time, public_token, visit_type, status')
+      .eq('id', id)
+      .maybeSingle();
+    const b = data as { name?: string; contact?: string; slot_date?: string | null; slot_time?: string; public_token?: string; visit_type?: string | null; status?: string } | null;
+    if (!b?.slot_date || b.status !== 'confirmed') {
+      await answerCallback(cq.id, 'This booking is not in the diary any more.');
+      return ok();
+    }
+    const digits = (normalizePhone(b.contact ?? '') ?? '').replace(/\D/g, '');
+    const text = confirmReply(b.name ?? '', formatSlot(b.slot_date, b.slot_time ?? ''), b.public_token ?? undefined, b.visit_type ?? undefined);
+    const sent = digits && isWhatsAppConfigured() ? await sendWhatsAppText(digits, text) : { ok: false, error: 'WhatsApp sending is not connected' };
+    if (sent.ok) {
+      await sb
+        .from('wa_messages')
+        .insert({ msg_id: sent.id || `owner:${digits}:${Date.now()}`, wa_id: digits, role: 'assistant', content: `[Alex] ${text}`, via: 'owner' })
+        .then(() => undefined, () => undefined);
+      await sb.from('wa_chats').upsert({ wa_id: digits, owner_replied_at: new Date().toISOString() }).then(() => undefined, () => undefined);
+      await answerCallback(cq.id, 'Sent ✓');
+      await editMarkup(chatId, messageId, {
+        inline_keyboard: [
+          [{ text: '✅ Confirmation sent', callback_data: 'bknoop:0' }],
+          [
+            { text: '🕓 Another time', callback_data: `bkmv:${id}` },
+            { text: '↩️ Undo', callback_data: `qbu:${id}` },
+          ],
+        ],
+      });
+      return ok();
+    }
+    await answerCallback(cq.id);
+    const why = /131047|re-?engagement|24 ?hours?/i.test(sent.error ?? '') ? 'more than 24h since they last wrote' : (sent.error ?? 'not sent').slice(0, 120);
+    await sendOwnerWithMarkup(`⌛ Not sent from here (${escapeHtml(why)}). One tap opens WhatsApp with it typed in:`, {
+      inline_keyboard: [[digits ? { text: '💬 Open WhatsApp with the confirmation', url: bizChatLink(digits, text) } : { text: '📋 Copy it', copy_text: { text } }]],
+    });
+    return ok();
+  }
+
+  // ↩️ Undo a quick booking: the slot, the status and any closed enquiries go back.
+  const qbu = /^qbu:(\d+)$/.exec(cq.data);
+  if (qbu) {
+    const id = Number(qbu[1]);
+    const { data: u } = await sb.from('app_config').select('value').eq('key', undoKey(id)).maybeSingle();
+    let st: UndoState | null = null;
+    try {
+      st = JSON.parse((u as { value?: string } | null)?.value ?? 'null') as UndoState | null;
+    } catch {
+      st = null;
+    }
+    if (!st) {
+      await answerCallback(cq.id, 'Nothing to undo here.');
+      return ok();
+    }
+    if (st.mode === 'new') await sb.from('bookings').update({ status: 'cancelled' }).eq('id', id);
+    else await sb.from('bookings').update({ slot_date: st.slot_date, slot_time: st.slot_time ?? '', status: st.status }).eq('id', id);
+    if (st.others.length) await sb.from('bookings').update({ status: 'pending' }).in('id', st.others);
+    await sb.from('app_config').delete().eq('key', undoKey(id));
+    await answerCallback(cq.id, 'Undone ✓');
+    await editMessage(
+      chatId,
+      messageId,
+      st.mode === 'new'
+        ? '↩️ Undone — that booking is gone.'
+        : st.mode === 'moved' && st.slot_date
+          ? `↩️ Undone — back to ${dayShort(st.slot_date)} · ${escapeHtml(st.slot_time ?? '')}.`
+          : '↩️ Undone — it is an open enquiry again (no time).',
+    );
+    return ok();
+  }
+
+  // 📅 Book a time — from an enquiry card. A new message, so the card itself
+  // (the customer's details) stays as it is; then the same day → time steps.
+  const bkin = /^bkin:(\d+)$/.exec(cq.data);
+  if (bkin) {
+    const id = Number(bkin[1]);
+    const [{ data: bRow }, blockedList] = await Promise.all([
+      sb.from('bookings').select('name').eq('id', id).maybeSingle(),
+      getBlockedDates(sb),
+    ]);
+    const blocked = new Set(blockedList);
+    const base = new Date(`${dublinToday()}T00:00:00Z`);
+    const days: string[] = [];
+    for (let i = 0; days.length < 10 && i < 21; i++) {
+      const d = new Date(base.getTime() + i * 86400000).toISOString().slice(0, 10);
+      if (!blocked.has(d)) days.push(d);
+    }
+    const rows: { text: string; callback_data: string }[][] = [];
+    for (let i = 0; i < days.length; i += 2) {
+      rows.push(days.slice(i, i + 2).map((d) => ({ text: dayShort(d), callback_data: `bkmvd:${id}:${d}` })));
+    }
+    await answerCallback(cq.id);
+    await sendOwnerWithMarkup(
+      `📅 Book <b>${escapeHtml(String((bRow as { name?: string } | null)?.name ?? 'this customer'))}</b> — pick a day.
+` +
+        '<i>Faster: swipe their message and type</i> <code>запиши сб 16</code>.',
+      { inline_keyboard: rows },
+    );
+    return ok();
+  }
+
   // Move a booking: pick a day → pick a free window → done.
   const mv = /^bkmv:(\d+)$/.exec(cq.data);
   if (mv) {
@@ -1664,8 +1796,8 @@ export async function POST(req: Request) {
       chatId,
       messageId,
       wins.length
-        ? `🕓 <b>Move booking</b> — free windows on <b>${date}</b>, or type your own time:`
-        : `🕓 <b>Move booking</b> — no free windows on <b>${date}</b>. Type your own time, or go back:`,
+        ? `🕓 <b>Pick a time</b> — free windows on <b>${dayShort(date)}</b>, or type your own time:`
+        : `🕓 <b>Pick a time</b> — no free windows on <b>${dayShort(date)}</b>. Type your own time, or go back:`,
       { inline_keyboard: rows },
     );
     await answerCallback(cq.id);
