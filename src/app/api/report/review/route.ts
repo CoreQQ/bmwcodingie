@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { loadTopics } from '@/lib/telegram';
 import { readHits } from '@/lib/hits';
+import { WA_DEFAULT_MESSAGE, WA_OPENERS } from '@/lib/waMessage';
+import { ALL_LANDINGS } from '@/lib/landings';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -24,6 +26,35 @@ const top = (rows: string[], n = 12) =>
   Object.entries(tally(rows))
     .sort((a, b) => b[1] - a[1])
     .slice(0, n);
+
+// Country of a WhatsApp number from its calling code (longest prefix wins).
+// Only the country leaves this endpoint — never the number.
+const CALLING: Record<string, string> = {
+  '353': 'IE', '44': 'GB', '1': 'US/CA', '966': 'SA', '212': 'MA', '971': 'AE', '974': 'QA', '965': 'KW', '973': 'BH',
+  '968': 'OM', '962': 'JO', '961': 'LB', '20': 'EG', '213': 'DZ', '216': 'TN', '218': 'LY', '92': 'PK', '91': 'IN',
+  '880': 'BD', '234': 'NG', '233': 'GH', '254': 'KE', '27': 'ZA', '48': 'PL', '370': 'LT', '371': 'LV', '372': 'EE',
+  '40': 'RO', '380': 'UA', '7': 'RU/KZ', '49': 'DE', '33': 'FR', '34': 'ES', '39': 'IT', '351': 'PT', '31': 'NL',
+  '32': 'BE', '90': 'TR', '98': 'IR', '964': 'IQ', '963': 'SY', '967': 'YE', '994': 'AZ', '995': 'GE', '374': 'AM',
+  '61': 'AU', '64': 'NZ', '55': 'BR', '52': 'MX', '86': 'CN', '81': 'JP', '82': 'KR', '60': 'MY', '65': 'SG',
+  '62': 'ID', '63': 'PH', '66': 'TH', '84': 'VN', '359': 'BG', '36': 'HU', '420': 'CZ', '421': 'SK', '386': 'SI',
+  '385': 'HR', '381': 'RS', '30': 'GR', '357': 'CY', '356': 'MT', '41': 'CH', '43': 'AT', '45': 'DK', '46': 'SE',
+  '47': 'NO', '358': 'FI', '373': 'MD', '375': 'BY', '998': 'UZ', '93': 'AF', '94': 'LK', '977': 'NP',
+};
+function countryOf(digits: string): string {
+  for (let n = 4; n >= 1; n--) {
+    const c = CALLING[digits.slice(0, n)];
+    if (c) return c;
+  }
+  return '?';
+}
+// The texts the site's WhatsApp buttons type in: a first message that starts
+// with one of them came from a button on bmwcoding.ie.
+const SITE_OPENERS = [WA_DEFAULT_MESSAGE, ...WA_OPENERS, ...Object.values(ALL_LANDINGS).map((p) => p.waMessage), 'Hi — I’d like to book BMW coding.']
+  .map((t) => t.toLowerCase().replace(/[’']/g, "'").slice(0, 28));
+const fromSiteButton = (text: string) => {
+  const t = (text ?? '').toLowerCase().replace(/[’']/g, "'");
+  return SITE_OPENERS.some((o) => t.startsWith(o));
+};
 
 async function tg(method: string, payload: Record<string, unknown>): Promise<unknown> {
   const token = process.env.TG_TOKEN;
@@ -174,6 +205,73 @@ export async function GET(req: Request) {
         topics: await loadTopics(true),
       },
     });
+  }
+
+  // part=wa-countries — where WhatsApp chats come from (owner, 20 Dec 2026:
+  // "why do people write from Saudi Arabia, Morocco…"). Per chat: the
+  // country, the first message (digits masked), whether it was typed by a
+  // site button, and who answered. No numbers, no names.
+  if (part === 'wa-countries') {
+    type M = { wa_id: string; role: string; via: string | null; content: string; created_at: string };
+    const all: M[] = [];
+    for (let page = 0; page < 10; page++) {
+      const { data } = await sb
+        .from('wa_messages')
+        .select('wa_id, role, via, content, created_at')
+        .gt('created_at', since)
+        .order('created_at', { ascending: true })
+        .range(page * 1000, page * 1000 + 999);
+      const got = (data ?? []) as M[];
+      all.push(...got);
+      if (got.length < 1000) break;
+    }
+    const chats = new Map<string, { country: string; first: M | null; c: number; ai: number; alex: number; firstAt: string; lastAt: string }>();
+    for (const m of all) {
+      const digits = (m.wa_id ?? '').replace(/\D/g, '');
+      if (!digits) continue;
+      const ch = chats.get(m.wa_id) ?? { country: countryOf(digits), first: null, c: 0, ai: 0, alex: 0, firstAt: m.created_at, lastAt: m.created_at };
+      if (m.role === 'user') {
+        ch.c += 1;
+        if (!ch.first && !/^\[(reaction|system|unsupported)\]/.test(m.content ?? '')) ch.first = m;
+      } else if (m.via === 'owner') ch.alex += 1;
+      else ch.ai += 1;
+      ch.lastAt = m.created_at;
+      chats.set(m.wa_id, ch);
+    }
+    const list = [...chats.values()];
+    const byCountry = Object.entries(
+      list.reduce<Record<string, { chats: number; fromSite: number; aiReplies: number; alexReplies: number }>>((acc, ch) => {
+        const a = (acc[ch.country] ??= { chats: 0, fromSite: 0, aiReplies: 0, alexReplies: 0 });
+        a.chats += 1;
+        if (ch.first && fromSiteButton(ch.first.content)) a.fromSite += 1;
+        a.aiReplies += ch.ai;
+        a.alexReplies += ch.alex;
+        return acc;
+      }, {}),
+    ).sort((a, b) => b[1].chats - a[1].chats);
+    const local = new Set(['IE', 'GB']);
+    const foreign = list
+      .filter((ch) => !local.has(ch.country))
+      .sort((a, b) => (a.firstAt < b.firstAt ? 1 : -1))
+      .map((ch) => ({
+        country: ch.country,
+        first: day(ch.firstAt),
+        last: day(ch.lastAt),
+        fromSiteButton: ch.first ? fromSiteButton(ch.first.content) : false,
+        firstMessage: mask(ch.first?.content ?? '').slice(0, 220),
+        customerMsgs: ch.c,
+        aiReplies: ch.ai,
+        alexReplies: ch.alex,
+      }));
+    const { data: leads } = await sb.from('bookings').select('contact, source, created_at, status').gt('created_at', since).limit(5000);
+    const leadCountries = top(
+      ((leads ?? []) as { contact: string | null; source: string | null }[])
+        .map((l) => (l.contact ?? '').replace(/\D/g, ''))
+        .filter((d) => d.length >= 8)
+        .map((d) => countryOf(d.startsWith('0') ? `353${d.slice(1)}` : d)),
+      30,
+    );
+    return NextResponse.json({ ok: true, days, chats: list.length, byCountry, leadCountries, foreign });
   }
 
   // part=wa — recent conversations, newest chats first. Supabase returns at
