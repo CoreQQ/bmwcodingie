@@ -101,6 +101,8 @@ unknown columns and retries; other readers fall back to defaults.
   `lib/quickBookFlow.ts`. Enquiry cards and /quotes also have 📅 Book a time
   (day → free window, as a new message; `bkin:` → `bkmvd:` → `bkmvt:`).
 - `/reply [key]` — canned replies + ⭐ review request (`/review Name Service` still works).
+  `/reply garage` — the "Do you have a garage?" answer (21 Dec 2026: a customer left on a
+  bare "No, we are mobile service"); the assistant and FAQ q13 (6 languages) say the same.
 - `/invoice` — PDF wizard (`/cancel`; a draft idle for 30 min expires).
 - `/prices` — every coding price in one message, by system, with the
   combinations, extras, rules and current/upcoming offers. Built from

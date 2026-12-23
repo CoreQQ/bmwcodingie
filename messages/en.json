@@ -156,7 +156,9 @@
     "a11": "Apps such as BimmerCode handle simple comfort settings, and many owners use them. They cannot do work that needs activation codes or new software — Apple CarPlay, navigation maps, a Japanese import conversion, an iDrive update — and that is what most people book a specialist for.",
     "xmasNote": "Christmas offer until 6 January: −{pct}% on the work — CarPlay €{cpNbt} / €{cpMgu}, Japan → EU €{jpNbt} / €{jpMgu}. The Wi-Fi antenna (€30) and the call-out fee are not discounted.",
     "q12": "Do you code MINI Cooper too?",
-    "a12": "Yes. F-series MINI Cooper (2014 onwards: F54 Clubman, F55/F56 Hatch, F57 Convertible, F60 Countryman) uses the same electronics as BMW, so we code it with the same tools: Apple CarPlay activation where the head unit supports it, hidden features, diagnostics and the ID4/ID5 → ID6 update (€400–€500, confirmed from your VIN)."
+    "a12": "Yes. F-series MINI Cooper (2014 onwards: F54 Clubman, F55/F56 Hatch, F57 Convertible, F60 Countryman) uses the same electronics as BMW, so we code it with the same tools: Apple CarPlay activation where the head unit supports it, hidden features, diagnostics and the ID4/ID5 → ID6 update (€400–€500, confirmed from your VIN).",
+    "q13": "Do you have a garage or workshop?",
+    "a13": "No — and you don't need one. We come to your car at home or at work across Dublin and nearby counties, so you don't have to drive anywhere or wait around. It's all done with a laptop plugged into the car, nothing is taken apart, and you only pay once you've seen it working. If you'd rather come to us, we meet at a spot around Dublin with no call-out fee — and remote coding works anywhere in Ireland."
   },
   "Contact": {
     "eyebrow": "07 / Book",

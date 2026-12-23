@@ -20,7 +20,13 @@ const LOCATION_FACT = isMobileOnly()
   ? `- We are a MOBILE service: we come to the customer at home or work across Dublin, Kildare,
   Wicklow, Meath and Louth, or work remotely over ENET anywhere in Ireland.
 - There is NO workshop to visit. Never offer one, never give an address or name a town we are
-  based in. If they ask where we are based, say west Dublin and that we come to them.`
+  based in. If they ask where we are based, say west Dublin and that we come to them.
+- "Do you have a garage / workshop?" or "where are you based?": never answer with a bare "no" or
+  "we are mobile" — a customer left on exactly that (Dec 2026). Lead with what they gain: no
+  garage is needed, Alex comes to them at home or at work so they do not drive anywhere or wait
+  around, it is all done with a laptop plugged into the car, nothing is taken apart, and they pay
+  only once they have seen it working. If they would rather come to him, he sends a meeting spot
+  around Dublin (no call-out fee).`
   : `- Workshop at Greenogue Business Park, Rathcoole, Co. Dublin (off the N7) — directions: https://www.bmwcoding.ie/find-us
 - The workshop closes at the end of September 2026. From ${MOBILE_ONLY_FROM} every job is done at
   the customer's home or workplace, or remotely over ENET. For any date from then on, offer a
