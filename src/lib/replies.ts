@@ -16,6 +16,13 @@ export const CANNED_REPLIES: CannedReply[] = [
     text: `We're a mobile service — I come to your car anywhere around Dublin (€20 call-out, €1.25/km beyond), or we meet at a spot that suits, with no call-out fee. Remote coding works anywhere in Ireland. How it works: ${SITE}/find-us`,
   },
   {
+    // Owner, 21 Dec 2026: a customer dropped out right after "No, we are mobile
+    // service". Lead with what they gain, not with what we do not have.
+    key: 'garage',
+    label: '🏠 "Do you have a garage?"',
+    text: `No garage needed — that's the handy part: I come to you, at home or at work, so you don't have to drive anywhere or wait around. It's all done with a laptop plugged into the car, nothing is taken apart, and you only pay once you've seen it working. If you'd rather come to me, we can meet in Citywest.`,
+  },
+  {
     key: 'remote',
     label: '💻 Remote coding prep',
     text: `For remote coding you'll need: 1) a Windows laptop, 2) an ENET (OBD) cable — about €15-20 on Amazon/AliExpress, search "ENET BMW cable". Plug it into the OBD port under the dash, connect the laptop, and we do the rest over a screen-share at a time that suits you. Takes about 30-60 minutes.`,
